@@ -4,7 +4,8 @@ import hero from '../assets/hero.jpg';
 ---
 <section style="width: 100%; box-sizing: border-box; background: #140A07; color: #F3EDE0; font-family: Inter, sans-serif; overflow: hidden">
 
-<div style="padding: 16px 24px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="height: 100vh; height: 100svh; min-height: 470px; display: flex; flex-direction: column">
+<div style="flex: none; padding: 14px 24px 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <div style="display: flex; flex-direction: column; gap: 3px">
 <div style="font-family: 'Bodoni Moda', serif; font-size: 15px; letter-spacing: .16em; color: #D8B36A">KEMPERLING &amp; RACHUT</div>
 <div style="font-family: 'Courier Prime', monospace; font-size: 10px; letter-spacing: .1em; color: #E9DFCB">PRÄSENTIERT VON THE SOCIAL. ACADEMY</div>
@@ -12,20 +13,20 @@ import hero from '../assets/hero.jpg';
 <span style="display: inline-flex; align-items: center; gap: 7px; flex: none; background: #B3261E; color: #FFFFFF; font-size: 11px; font-weight: 600; letter-spacing: .18em; padding: 6px 12px; border-radius: 999px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #FFFFFF"></span>LIVE</span>
 </div>
 
-<div style="position: relative; width: 100%; height: 300px; overflow: hidden">
+<div style="position: relative; width: 100%; flex: 1 1 0; min-height: 0; overflow: hidden">
 <Image src={hero} widths={[640, 960, 1280, 1920]} sizes="(min-width: 900px) 1px, 210vw" quality={72} loading="eager" fetchpriority="high" alt="Verena Kemperling und Steffen Rachut im Konferenzraum des Hauses" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%" />
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 40px; pointer-events: none; background: linear-gradient(180deg, #140A07 0%, rgba(20,10,7,0) 100%)"></div><div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 240px; pointer-events: none; background: linear-gradient(0deg, #140A07 0%, rgba(20,10,7,0.75) 40%, rgba(20,10,7,0) 100%)"></div>
 </div>
 
-<div style="position: relative; margin-top: -122px; padding: 0 24px 30px; display: flex; flex-direction: column; gap: 12px">
+<div style="position: relative; flex: none; margin-top: -104px; padding: 0 24px 16px; display: flex; flex-direction: column; gap: clamp(8px, 1.7vh, 12px)">
 <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #E9DFCB">Die neue 5-Tage-Challenge für Coaches, Beraterinnen und Expertinnen. 1. bis 5. Februar 2027, live über Zoom.</p>
-<h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 58px; line-height: .92; letter-spacing: -.01em; color: #FFFFFF">Make.<br>Them.<br><span style="font-style: italic; color: #E0483D">Buy.</span></h1>
-<p style="margin: 0; font-size: 16px; line-height: 1.45; color: #F3EDE0">Du hast kein Sichtbarkeitsproblem. Du hast keine Cashflow-Kampagne. Fünf Tage im Haus Kemperling &amp; Rachut, und du baust deine erste.</p>
-<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 4px">
-<a class="cta" href="#platz-m">GRATIS PLATZ SICHERN</a>
-<div style="font-family: 'Courier Prime', monospace; font-size: 14px; text-align: center; color: #E9DFCB">Fünf Tage. Deine Cashflow-Kampagne. Kostenlos.</div>
+<h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 52px; font-size: clamp(40px, 8.6svh, 60px); line-height: .92; letter-spacing: -.01em; color: #FFFFFF">Make.<br>Them.<br><span style="font-style: italic; color: #E0483D">Buy.</span></h1>
+<p style="margin: 0; font-size: 16px; font-size: clamp(14px, 2.5svh, 16px); line-height: 1.45; color: #F3EDE0">Du hast kein Sichtbarkeitsproblem. Du hast keine Cashflow-Kampagne. Fünf Tage im Haus Kemperling &amp; Rachut, und du baust deine erste.</p>
+<a class="cta" href="#platz-m" style="margin-top: 4px">GRATIS PLATZ SICHERN</a>
 </div>
 </div>
+
+<div style="padding: 4px 24px 22px; font-family: 'Courier Prime', monospace; font-size: 14px; text-align: center; color: #E9DFCB">Fünf Tage. Deine Cashflow-Kampagne. Kostenlos.</div>
 
 <div style="padding: 26px 24px 30px; border-top: 1px solid rgba(216,179,106,0.35); display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: .16em; color: #D8B36A"><span aria-hidden="true" style="display: inline-block; width: 28px; height: 1px; background: #D8B36A; flex: none"></span>DIE TÜREN ÖFFNEN IN<span aria-hidden="true" style="display: inline-block; width: 28px; height: 1px; background: #D8B36A; flex: none"></span></div>
