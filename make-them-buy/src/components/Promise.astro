@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import plan from '../assets/plan.jpg';
+---
+<section style="background: #140A07; color: #F3EDE0; font-family: Inter, sans-serif">
+
+<div style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden">
+<Image src={plan} widths={[640, 960, 1280, 1920]} sizes="100vw" quality={72} loading="lazy" alt="Steffen Rachut zeigt an einer Staffelei auf fünf nummerierte Karten, Verena Kemperling steht mit dem Rotstift daneben" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%" />
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #140A07 0%, rgba(20,10,7,0.9) 20%, rgba(20,10,7,0.25) 33%, rgba(20,10,7,0) 42%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 22%; pointer-events: none; background: linear-gradient(180deg, #140A07 0%, rgba(20,10,7,0) 100%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 30%; pointer-events: none; background: linear-gradient(0deg, #140A07 0%, rgba(20,10,7,0) 100%)"></div>
+<div style="position: absolute; left: 5vw; top: 0; bottom: 0; width: 27vw; min-width: 260px; display: flex; flex-direction: column; justify-content: center; gap: 22px">
+<div style="display: flex; align-items: center; gap: 12px; font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: .18em; color: #D8B36A"><span aria-hidden="true" style="display: inline-block; width: 48px; height: 1px; background: #D8B36A"></span>AKT III · DER PLAN</div>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(34px, 4.2vw, 62px); line-height: 1.04; color: #FFFFFF">Das erwartet dich <span style="font-style: italic; color: #E0483D">konkret.</span></h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #E9DFCB">Fünf Tage, fünf Schritte. Am Freitag steht dein Plan.</p>
+</div>
+</div>
+
+<div style="box-sizing: border-box; padding: 8px 5vw 96px; max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); column-gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 28px 28px 30px; border-top: 1px solid rgba(216,179,106,0.4)">
+<div style="font-family: 'Bodoni Moda', serif; font-size: 34px; line-height: 1; color: #D8B36A">I</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.45; color: #F3EDE0">Du verstehst, warum Sichtbarkeit allein nicht verkauft und was stattdessen einen Kauf auslöst.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 28px 28px 30px; border-top: 1px solid rgba(216,179,106,0.4)">
+<div style="font-family: 'Bodoni Moda', serif; font-size: 34px; line-height: 1; color: #D8B36A">II</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.45; color: #F3EDE0">Du findest das Narrativ, das dein Angebot aus der Vergleichbarkeit holt.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 28px 28px 30px; border-top: 1px solid rgba(216,179,106,0.4)">
+<div style="font-family: 'Bodoni Moda', serif; font-size: 34px; line-height: 1; color: #D8B36A">III</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.45; color: #F3EDE0">Du planst deine eigene Cashflow-Kampagne über fünf Tage, von der Anzeige bis zum Verkaufstag.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 28px 28px 30px; border-top: 1px solid rgba(216,179,106,0.4)">
+<div style="font-family: 'Bodoni Moda', serif; font-size: 34px; line-height: 1; color: #D8B36A">IV</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.45; color: #F3EDE0">Du lernst, wie du über Anzeigen, E-Mail und WhatsApp genug Kontaktpunkte aufbaust.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 28px 28px 30px; border-top: 1px solid rgba(216,179,106,0.4)">
+<div style="font-family: 'Bodoni Moda', serif; font-size: 34px; line-height: 1; color: #D8B36A">V</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.45; color: #F3EDE0">Du siehst den Funnel eines Launches mit über einer Million Euro Umsatz im Detail.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 28px 28px 30px; border-top: 1px solid rgba(216,179,106,0.4)">
+<div style="font-family: 'Bodoni Moda', serif; font-size: 34px; line-height: 1; color: #D8B36A">VI</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.45; color: #F3EDE0">Du gehst am Freitag mit deinem Cashflow-Kampagnenplan auf einer Seite nach Hause.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: center">
+<a class="cta" href="#platz">GRATIS PLATZ SICHERN</a>
+<span style="font-family: 'Courier Prime', monospace; font-size: 15px; color: #E9DFCB">Fünf Tage. Deine Cashflow-Kampagne. Kostenlos.</span>
+</div>
+</div>
+
+</section>

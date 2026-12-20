@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import platz from '../assets/platz.jpg';
+---
+<section id="platz" style="background: #140A07; color: #F3EDE0; font-family: Inter, sans-serif">
+
+<div style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden">
+<Image src={platz} widths={[640, 960, 1280, 1920]} sizes="100vw" quality={72} loading="lazy" alt="Ein zurückgezogener Stuhl am Nussbaumtisch, davor eine Mappe, ein Rotstift und eine Tischkarte mit der Aufschrift Reserviert" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%" />
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #140A07 0%, rgba(20,10,7,0.9) 22%, rgba(20,10,7,0.3) 36%, rgba(20,10,7,0) 46%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 22%; pointer-events: none; background: linear-gradient(180deg, #140A07 0%, rgba(20,10,7,0) 100%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 30%; pointer-events: none; background: linear-gradient(0deg, #140A07 0%, rgba(20,10,7,0) 100%)"></div>
+<div style="position: absolute; left: 5vw; top: 0; bottom: 0; width: 29vw; min-width: 270px; display: flex; flex-direction: column; justify-content: center; gap: 22px">
+<div style="display: flex; align-items: center; gap: 12px; font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: .18em; color: #D8B36A"><span aria-hidden="true" style="display: inline-block; width: 48px; height: 1px; background: #D8B36A"></span>AKT VI · DEIN PLATZ</div>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(32px, 3.9vw, 58px); line-height: 1.05; color: #FFFFFF">An diesem Tisch ist ein Platz für <span style="font-style: italic; color: #E0483D">dich</span> reserviert.</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px">
+<span style="font-family: 'Bodoni Moda', serif; font-size: clamp(56px, 6vw, 88px); line-height: 1; color: #FFFFFF">0 €</span>
+<span style="font-family: 'Courier Prime', monospace; font-size: 18px; text-decoration: line-through; color: #CFC4AE">[GESAMTWERT]</span>
+</div>
+<p style="margin: 0; font-family: 'Courier Prime', monospace; font-size: 15px; color: #E9DFCB">1. bis 5. Februar 2027 · live via Zoom</p>
+<div><a class="cta" href="#platz">GRATIS PLATZ SICHERN</a></div>
+</div>
+</div>
+
+<div style="box-sizing: border-box; padding: 8px 5vw 96px; max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<div style="font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: .18em; color: #D8B36A">DAS LIEGT AUF DEINEM PLATZ</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); column-gap: 24px">
+<div style="display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 24px 22px 26px; border-top: 1px solid rgba(216,179,106,0.4)">
+<p style="margin: 0; font-size: 18px; line-height: 1.4; color: #F3EDE0">5 Live-Sessions mit Verena und Steffen</p>
+<div style="font-family: 'Courier Prime', monospace; font-size: 15px; color: #D8B36A">Wert: [WERT]</div>
+</div>
+<div style="display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 24px 22px 26px; border-top: 1px solid rgba(216,179,106,0.4)">
+<p style="margin: 0; font-size: 18px; line-height: 1.4; color: #F3EDE0">Dein Cashflow-Kampagnenplan auf einer Seite</p>
+<div style="font-family: 'Courier Prime', monospace; font-size: 15px; color: #D8B36A">Wert: [WERT]</div>
+</div>
+<div style="display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 24px 22px 26px; border-top: 1px solid rgba(216,179,106,0.4)">
+<p style="margin: 0; font-size: 18px; line-height: 1.4; color: #F3EDE0">Der Funnel eines Millionen-Launches, Schritt für Schritt</p>
+<div style="font-family: 'Courier Prime', monospace; font-size: 15px; color: #D8B36A">Wert: [WERT]</div>
+</div>
+<div style="display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 24px 22px 26px; border-top: 1px solid rgba(216,179,106,0.4)">
+<p style="margin: 0; font-size: 18px; line-height: 1.4; color: #F3EDE0">[BONUS 1]</p>
+<div style="font-family: 'Courier Prime', monospace; font-size: 15px; color: #D8B36A">Wert: [WERT]</div>
+</div>
+<div style="display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 24px 22px 26px; border-top: 1px solid rgba(216,179,106,0.4)">
+<p style="margin: 0; font-size: 18px; line-height: 1.4; color: #F3EDE0">[BONUS 2]</p>
+<div style="font-family: 'Courier Prime', monospace; font-size: 15px; color: #D8B36A">Wert: [WERT]</div>
+</div>
+</div>
+</div>
+
+</section>

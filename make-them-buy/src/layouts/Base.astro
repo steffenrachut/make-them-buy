@@ -1,0 +1,69 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/courier-prime/400.css';
+import '@fontsource/courier-prime/700.css';
+import '@fontsource/bodoni-moda/400.css';
+import '@fontsource/bodoni-moda/500.css';
+import '@fontsource/bodoni-moda/400-italic.css';
+
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<!-- Solange die Seite nur Vorschau ist, soll Google sie nicht aufnehmen. Vor dem Launch entfernen. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#140A07">
+</head>
+<body>
+<slot />
+<style is:global>
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #140A07; }
+a { color: #E9DFCB; }
+a:hover { color: #FFFFFF; }
+img { max-width: none; }
+
+/* Zwei Fassungen: Handy unter 900 px, Desktop ab 900 px. */
+.m { display: block; max-width: 520px; margin: 0 auto; }
+.d { display: none; }
+@media (min-width: 900px) {
+  .m { display: none; }
+  .d { display: block; }
+}
+
+.cta { background: #B3261E; color: #FFFFFF; text-decoration: none; font-family: Inter, sans-serif; font-weight: 600; letter-spacing: .14em; border-radius: 999px; }
+.cta:hover { background: #8E1B1B; color: #FFFFFF; }
+.d .cta { display: inline-block; font-size: 15px; padding: 20px 40px; }
+.m .cta { display: block; text-align: center; font-size: 14px; padding: 19px 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+<script>
+// Countdown bis zum Start. Die Uhrzeit steht noch nicht fest: hier eintragen, sobald sie feststeht.
+const START = new Date('2027-02-01T00:00:00+01:00').getTime();
+const cells = document.querySelectorAll<HTMLElement>('[data-cd]');
+const pad = (n: number) => String(n).padStart(2, '0');
+function tick() {
+  const left = Math.max(0, START - Date.now());
+  const v: Record<string, number> = {
+    d: Math.floor(left / 86400000),
+    h: Math.floor(left / 3600000) % 24,
+    m: Math.floor(left / 60000) % 60,
+    s: Math.floor(left / 1000) % 60,
+  };
+  cells.forEach((c) => { c.textContent = pad(v[c.dataset.cd as string]); });
+}
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>

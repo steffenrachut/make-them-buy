@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import verena from '../assets/verena.jpg';
+import steffen from '../assets/steffen.jpg';
+---
+<section style="width: 100%; box-sizing: border-box; background: #140A07; color: #F3EDE0; font-family: Inter, sans-serif; overflow: hidden; padding: 64px 24px 64px">
+<div style="display: flex; flex-direction: column; gap: 32px">
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: .16em; color: #D8B36A"><span aria-hidden="true" style="display: inline-block; width: 28px; height: 1px; background: #D8B36A; flex: none"></span>AKT VIII · DIE BESETZUNG<span aria-hidden="true" style="display: inline-block; width: 28px; height: 1px; background: #D8B36A; flex: none"></span></div>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 36px; line-height: 1.06; text-align: center; color: #FFFFFF">Die Partner des <span style="font-style: italic; color: #E0483D">Hauses.</span></h2>
+</div>
+
+<article style="position: relative; overflow: hidden; border: 1px solid rgba(216,179,106,0.55)">
+<div style="position: relative; height: 400px; overflow: hidden">
+<Image src={verena} widths={[400, 600, 900, 1200]} sizes="100vw" quality={72} loading="lazy" alt="Verena Kemperling sitzt auf der Tischkante im Konferenzraum, den Rotstift in der Hand" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%" />
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 190px; pointer-events: none; background: linear-gradient(0deg, #140A07 0%, rgba(20,10,7,0.75) 40%, rgba(20,10,7,0) 100%)"></div>
+</div>
+<div style="position: relative; margin-top: -64px; padding: 0 22px 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: .14em; color: #D8B36A">GRÜNDERIN THE SOCIAL. ACADEMY</div>
+<h3 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 34px; line-height: 1.05; color: #FFFFFF">Verena Kemperling</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #F3EDE0">Verena hat Hunderte Unternehmerinnen im Hochpreis-Bereich begleitet. Ihr eigenes Event SHEvolution hat in zwei Durchläufen über 2,7 Millionen Euro eingespielt, bei 280.000 Euro Werbebudget.</p>
+<p style="margin: 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 20px; line-height: 1.3; color: #FFFFFF">„Du hast kein Sichtbarkeitsproblem. Du hast keine Cashflow-Kampagne.“</p>
+</div>
+</article>
+
+<article style="position: relative; overflow: hidden; border: 1px solid rgba(216,179,106,0.55)">
+<div style="position: relative; height: 400px; overflow: hidden">
+<Image src={steffen} widths={[400, 600, 900, 1200]} sizes="100vw" quality={72} loading="lazy" alt="Steffen Rachut steht am Fenster des Konferenzraums, ein Blatt mit Zahlen in der Hand" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%" />
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 190px; pointer-events: none; background: linear-gradient(0deg, #140A07 0%, rgba(20,10,7,0.75) 40%, rgba(20,10,7,0) 100%)"></div>
+</div>
+<div style="position: relative; margin-top: -64px; padding: 0 22px 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: .14em; color: #D8B36A">STRATEGE UND AGENTURINHABER</div>
+<h3 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 34px; line-height: 1.05; color: #FFFFFF">Steffen Rachut</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #F3EDE0">Steffen verantwortet mit seiner Agentur siebenstellige Werbebudgets im Monat. Gemeinsam mit Verena hat er das Launch-Format entwickelt, das ihr in dieser Woche lernt.</p>
+<p style="margin: 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 20px; line-height: 1.3; color: #FFFFFF">„Deine Kundinnen brauchen nicht mehr Zeit. Sie brauchen mehr Berührungspunkte.“</p>
+</div>
+</article>
+
+</div>
+</section>

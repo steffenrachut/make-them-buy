@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import briefing from '../assets/briefing.jpg';
+---
+<section style="position: relative; min-height: 1120px; background: #140A07; color: #F3EDE0; font-family: Inter, sans-serif; overflow: hidden; display: flex; align-items: center">
+
+<Image src={briefing} widths={[640, 960, 1280, 1920]} sizes="100vw" quality={72} loading="lazy" alt="Ein Briefingbogen, auf dem „mehr Sichtbarkeit“ rot durchgestrichen und „Make them buy“ darunter geschrieben ist" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 12% 50%" />
+
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, #140A07 0%, rgba(20,10,7,0.93) 34%, rgba(20,10,7,0.5) 56%, rgba(20,10,7,0) 78%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 180px; pointer-events: none; background: linear-gradient(180deg, #140A07 0%, rgba(20,10,7,0) 100%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 180px; pointer-events: none; background: linear-gradient(0deg, #140A07 0%, rgba(20,10,7,0) 100%)"></div>
+
+<div style="position: relative; width: 100%; box-sizing: border-box; padding: 96px 5vw; display: flex; justify-content: flex-end">
+<div style="width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 12px; font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: .18em; color: #D8B36A"><span aria-hidden="true" style="display: inline-block; width: 48px; height: 1px; background: #D8B36A"></span>AKT I · DIE HAUSMITTEILUNG</div>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(36px, 4.4vw, 62px); line-height: 1.04; color: #FFFFFF">Du hast kein Sichtbarkeits&shy;problem. Du hast keine <span style="font-style: italic; color: #E0483D">Cashflow-Kampagne.</span></h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Liebe Expertin, man hat dir zehn Jahre lang denselben Satz gesagt: Sei sichtbar. Poste jeden Tag, dann kommen die Kundinnen von selbst. Du hast das getan, mit Reels, Newslettern und Webinaren.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Trotzdem schwankt dein Umsatz. Einzelne Launches liefen gut, aber keiner ließ sich wiederholen. Deine Community ist leergekauft, und Fremde kaufen nicht.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Du warst nicht faul. Du hattest nie einen Stichtag. Wer verkaufen will, braucht kein lauteres Profil, sondern einen Kaufmoment, auf den alles zuläuft.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Im Februar öffnen wir für fünf Tage die Tür und bringen dir bei, wie man ihn baut.</p>
+<div style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 24px; color: #FFFFFF">Verena Kemperling &amp; Steffen Rachut</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-top: 8px">
+<a class="cta" href="#platz">GRATIS PLATZ SICHERN</a>
+<span style="font-family: 'Courier Prime', monospace; font-size: 15px; color: #E9DFCB">Teilnahme 100 % kostenlos</span>
+</div>
+</div>
+</div>
+
+</section>

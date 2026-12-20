@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import schild from '../assets/schild.jpg';
+---
+<div style="width: 100%; box-sizing: border-box; background: #140A07; color: #F3EDE0; font-family: Inter, sans-serif; overflow: hidden">
+
+<section>
+<div style="position: relative; width: 100%; height: 400px; overflow: hidden">
+<Image src={schild} widths={[640, 960, 1280, 1920]} sizes="210vw" quality={72} loading="lazy" alt="Das Messingschild an der grünen Haustür: Kemperling und Rachut, darunter Make them buy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%" />
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 40px; pointer-events: none; background: linear-gradient(180deg, #140A07 0%, rgba(20,10,7,0) 100%)"></div><div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 170px; pointer-events: none; background: linear-gradient(0deg, #140A07 0%, rgba(20,10,7,0.75) 40%, rgba(20,10,7,0) 100%)"></div>
+</div>
+<div style="position: relative; margin-top: -40px; padding: 0 24px 56px; display: flex; flex-direction: column; gap: 20px; text-align: center">
+<div style="display: flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: .16em; color: #D8B36A"><span aria-hidden="true" style="display: inline-block; width: 28px; height: 1px; background: #D8B36A; flex: none"></span>SCHLUSSAKT<span aria-hidden="true" style="display: inline-block; width: 28px; height: 1px; background: #D8B36A; flex: none"></span></div>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 40px; line-height: 1.06; text-align: center; color: #FFFFFF">Montag,<br>[UHRZEIT] Uhr.<br>Sei <span style="font-style: italic; color: #E0483D">pünktlich.</span></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.5">Fünf Tage. Deine Cashflow-Kampagne. Kostenlos. Vom 1. bis 5. Februar 2027, live via Zoom.</p>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<a class="cta" href="#platz-m">GRATIS PLATZ SICHERN</a>
+<div style="font-family: 'Courier Prime', monospace; font-size: 14px; text-align: center; color: #E9DFCB">0 € statt [GESAMTWERT]</div>
+</div>
+<div style="margin-top: 8px"><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center"><div><div data-cd="d" style="font-family: 'Bodoni Moda', serif; font-size: 40px; line-height: 1; color: #FFFFFF">00</div><div style="font-size: 11px; letter-spacing: .12em; color: #E9DFCB; margin-top: 6px">TAGE</div></div><div><div data-cd="h" style="font-family: 'Bodoni Moda', serif; font-size: 40px; line-height: 1; color: #FFFFFF">00</div><div style="font-size: 11px; letter-spacing: .12em; color: #E9DFCB; margin-top: 6px">STUNDEN</div></div><div><div data-cd="m" style="font-family: 'Bodoni Moda', serif; font-size: 40px; line-height: 1; color: #FFFFFF">00</div><div style="font-size: 11px; letter-spacing: .12em; color: #E9DFCB; margin-top: 6px">MINUTEN</div></div><div><div data-cd="s" style="font-family: 'Bodoni Moda', serif; font-size: 40px; line-height: 1; color: #FFFFFF">00</div><div style="font-size: 11px; letter-spacing: .12em; color: #E9DFCB; margin-top: 6px">SEKUNDEN</div></div></div></div>
+</div>
+</section>
+
+<section style="padding: 56px 24px 56px; border-top: 1px solid rgba(216,179,106,0.35)">
+<div style="display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px; font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: .16em; color: #D8B36A"><span aria-hidden="true" style="display: inline-block; width: 28px; height: 1px; background: #D8B36A; flex: none"></span>AN DER TÜR GEFRAGT</div>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 32px; line-height: 1.06; color: #FFFFFF">Häufig gestellte Fragen</h2>
+</div>
+<div style="display: flex; flex-direction: column; border-bottom: 1px solid rgba(216,179,106,0.35)">
+<div style="padding: 20px 0; border-top: 1px solid rgba(216,179,106,0.35); display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 22px; line-height: 1.2; color: #FFFFFF">Kostet die Teilnahme wirklich nichts?</h3><p style="margin: 0; font-size: 16px; line-height: 1.5">Ja. Die fünf Live-Tage sind kostenlos. Am Freitag stellen wir vor, wie du mit uns weiterarbeiten kannst, wenn du das möchtest.</p></div>
+<div style="padding: 20px 0; border-top: 1px solid rgba(216,179,106,0.35); display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 22px; line-height: 1.2; color: #FFFFFF">Gibt es Aufzeichnungen?</h3><p style="margin: 0; font-size: 16px; line-height: 1.5">[REGELUNG ZU AUFZEICHNUNGEN]</p></div>
+<div style="padding: 20px 0; border-top: 1px solid rgba(216,179,106,0.35); display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 22px; line-height: 1.2; color: #FFFFFF">Brauche ich schon Erfahrung mit Anzeigen?</h3><p style="margin: 0; font-size: 16px; line-height: 1.5">Nein. Du solltest ein Angebot haben, das sich bereits verkauft hat. Den Rest zeigen wir dir.</p></div>
+<div style="padding: 20px 0; border-top: 1px solid rgba(216,179,106,0.35); display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 22px; line-height: 1.2; color: #FFFFFF">Wie viel Zeit muss ich einplanen?</h3><p style="margin: 0; font-size: 16px; line-height: 1.5">[DAUER PRO TAG] an fünf Tagen, vom 1. bis 5. Februar 2027, jeweils live per Zoom.</p></div>
+</div>
+</div>
+</section>
+
+<footer style="padding: 36px 24px 44px; border-top: 1px solid rgba(216,179,106,0.35); font-size: 13px; line-height: 1.55; color: #E9DFCB; display: flex; flex-direction: column; gap: 20px; text-align: center">
+<div style="display: flex; flex-direction: column; gap: 3px">
+<div style="font-family: 'Bodoni Moda', serif; font-size: 17px; letter-spacing: .2em; color: #D8B36A">KEMPERLING &amp; RACHUT</div>
+<div style="font-family: 'Courier Prime', monospace; font-size: 11px; letter-spacing: .14em">PRÄSENTIERT VON THE SOCIAL. ACADEMY</div>
+</div>
+<div>© 2027 the social. Academy. Dieses Angebot richtet sich ausschließlich an Gewerbetreibende. Diese Seite ist kein Teil von Facebook oder Meta und wird von Meta nicht unterstützt.</div>
+<div style="display: flex; gap: 8px; justify-content: center; font-size: 15px"><a href="#platz-m" style="padding: 12px 10px">Impressum</a><a href="#platz-m" style="padding: 12px 10px">Datenschutz</a><a href="#platz-m" style="padding: 12px 10px">AGB</a></div>
+</footer>
+
+</div>

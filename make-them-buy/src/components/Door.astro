@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import tuer from '../assets/tuer.jpg';
+---
+<section style="position: relative; min-height: 1080px; background: #140A07; color: #F3EDE0; font-family: Inter, sans-serif; overflow: hidden; display: flex; align-items: center">
+
+<Image src={tuer} widths={[640, 960, 1280, 1920]} sizes="100vw" quality={72} loading="lazy" alt="Verena Kemperling hält die grüne Haustür von innen auf und blickt in die Kamera, den Rotstift in der Hand" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 40%" />
+
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, #140A07 0%, rgba(20,10,7,0.95) 38%, rgba(20,10,7,0.5) 52%, rgba(20,10,7,0) 66%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 180px; pointer-events: none; background: linear-gradient(180deg, #140A07 0%, rgba(20,10,7,0) 100%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 180px; pointer-events: none; background: linear-gradient(0deg, #140A07 0%, rgba(20,10,7,0) 100%)"></div>
+
+<div style="position: relative; width: 100%; box-sizing: border-box; padding: 96px 5vw; display: flex; justify-content: flex-end">
+<div style="width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; gap: 12px; font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: .18em; color: #D8B36A"><span aria-hidden="true" style="display: inline-block; width: 48px; height: 1px; background: #D8B36A"></span>AKT VII · DIE TÜR</div>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(36px, 4.4vw, 62px); line-height: 1.04; color: #FFFFFF">Für wen die Tür <span style="font-style: italic; color: #E0483D">aufgeht.</span></h2>
+
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: .16em; color: #D8B36A; padding-bottom: 10px">KOMM REIN, WENN</div>
+<div style="display: flex; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(216,179,106,0.35); font-size: 18px; line-height: 1.4"><span aria-hidden="true" style="font-family: 'Bodoni Moda', serif; color: #D8B36A">I</span><span>du Coach, Beraterin oder Expertin bist und dein Angebot sich schon verkauft hat.</span></div>
+<div style="display: flex; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(216,179,106,0.35); font-size: 18px; line-height: 1.4"><span aria-hidden="true" style="font-family: 'Bodoni Moda', serif; color: #D8B36A">II</span><span>du Kundinnen hast, aber kein System, das planbar neue bringt.</span></div>
+<div style="display: flex; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(216,179,106,0.35); font-size: 18px; line-height: 1.4"><span aria-hidden="true" style="font-family: 'Bodoni Moda', serif; color: #D8B36A">III</span><span>du schon Webinare oder Workshops gehalten hast und willst, dass sie sich wiederholen lassen.</span></div>
+<div style="display: flex; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(216,179,106,0.35); border-bottom: 1px solid rgba(216,179,106,0.35); font-size: 18px; line-height: 1.4"><span aria-hidden="true" style="font-family: 'Bodoni Moda', serif; color: #D8B36A">IV</span><span>du Kundinnen von außerhalb deiner eigenen Community gewinnen willst.</span></div>
+</div>
+
+<div style="background: rgba(179,38,30,0.16); border: 1px solid rgba(224,72,61,0.6); padding: 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: .16em; color: #FF9A90">MACHEN WIR NICHT</div>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.4; color: #F3EDE0">
+<li>Anfängerinnen ohne erste zahlende Kundinnen</li>
+<li>Angebote für Konzerne oder nicht digitalisierten Mittelstand</li>
+<li>Menschen, die nicht live per Zoom sprechen wollen</li>
+<li>Mehr Reichweite, Redaktionspläne und Follower-Tricks</li>
+</ul>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+<a class="cta" href="#platz">GRATIS PLATZ SICHERN</a>
+<span style="font-family: 'Courier Prime', monospace; font-size: 15px; color: #E9DFCB">0 € statt [GESAMTWERT]</span>
+</div>
+</div>
+</div>
+
+</section>

@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import vorher from '../assets/vorher.jpg';
+import nachher from '../assets/nachher.jpg';
+---
+<section style="background: #140A07; color: #F3EDE0; font-family: Inter, sans-serif; box-sizing: border-box; padding: 104px 5vw 104px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px">
+<div style="display: flex; align-items: center; gap: 12px; font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: .18em; color: #D8B36A"><span aria-hidden="true" style="display: inline-block; width: 48px; height: 1px; background: #D8B36A"></span>AKT II · DIE ENTSCHEIDUNG<span aria-hidden="true" style="display: inline-block; width: 48px; height: 1px; background: #D8B36A"></span></div>
+<h2 style="margin: 0; max-width: 980px; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.04; color: #FFFFFF">Welche Unternehmerin willst <span style="font-style: italic; color: #E0483D">du</span> sein?</h2>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: center">
+
+<article style="position: relative; flex: 1 1 400px; max-width: 600px; min-width: 0; min-height: 840px; overflow: hidden; border: 1px solid rgba(233,223,203,0.28); display: flex; flex-direction: column; justify-content: flex-end">
+<Image src={vorher} widths={[400, 600, 900, 1200]} sizes="600px" quality={72} loading="lazy" alt="Eine erschöpfte Frau sitzt nachts bei Lampenlicht an der Schreibmaschine, umgeben von hohen Papierstapeln" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%" />
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, #140A07 0%, rgba(20,10,7,0.95) 44%, rgba(20,10,7,0.35) 62%, rgba(20,10,7,0) 78%)"></div>
+<div style="position: absolute; top: 20px; left: 22px; font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: .16em; color: #F3EDE0; background: rgba(20,10,7,0.72); padding: 6px 12px">DIE EINE · NACHTS, 23:40 UHR</div>
+<div style="position: relative; padding: 0 34px 34px">
+<h3 style="margin: 0 0 18px; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 28px; line-height: 1.16; color: #FFFFFF">Die, die jeden Tag hustlet und hofft, dass irgendwann jemand kauft.</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.4; color: #E9DFCB">
+<li style="display: flex; gap: 16px"><span style="font-family: 'Courier Prime', monospace; color: #B9AE9A">01</span><span>Postet, dreht Reels und schreibt Newsletter, jeden Tag</span></li>
+<li style="display: flex; gap: 16px"><span style="font-family: 'Courier Prime', monospace; color: #B9AE9A">02</span><span>Hofft nach jedem Webinar auf ein paar Anfragen</span></li>
+<li style="display: flex; gap: 16px"><span style="font-family: 'Courier Prime', monospace; color: #B9AE9A">03</span><span>Lebt von Empfehlungen und der eigenen Community</span></li>
+<li style="display: flex; gap: 16px"><span style="font-family: 'Courier Prime', monospace; color: #B9AE9A">04</span><span>Weiß am Monatsanfang nicht, was am Monatsende reinkommt</span></li>
+<li style="display: flex; gap: 16px"><span style="font-family: 'Courier Prime', monospace; color: #B9AE9A">05</span><span>Sitzt abends am Schreibtisch, wenn alle anderen schlafen</span></li>
+</ol>
+</div>
+</article>
+
+<article style="position: relative; flex: 1 1 400px; max-width: 600px; min-width: 0; min-height: 840px; overflow: hidden; border: 1px solid rgba(216,179,106,0.7); display: flex; flex-direction: column; justify-content: flex-end">
+<Image src={nachher} widths={[400, 600, 900, 1200]} sizes="600px" quality={72} loading="lazy" alt="Dieselbe Frau sitzt tagsüber ruhig und aufrecht am Nussbaumtisch, vor ihr ein einzelnes Blatt und ein Rotstift" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%" />
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, #140A07 0%, rgba(20,10,7,0.95) 44%, rgba(20,10,7,0.35) 62%, rgba(20,10,7,0) 78%)"></div>
+<div style="position: absolute; top: 20px; left: 22px; font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: .16em; color: #140A07; background: #D8B36A; padding: 6px 12px">DIE ANDERE · MONTAG, 9:00 UHR</div>
+<div style="position: relative; padding: 0 34px 34px">
+<h3 style="margin: 0 0 18px; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 28px; line-height: 1.16; color: #FFFFFF">Die, die mit fünf bis sechs Cashflow-Kampagnen im Jahr planbar kalte Leads in Hochpreiskundinnen verwandelt.</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.4; color: #F3EDE0">
+<li style="display: flex; gap: 16px"><span style="font-family: 'Courier Prime', monospace; color: #D8B36A">01</span><span>Fährt fünf bis sechs Cashflow-Kampagnen im Jahr, jede fünf Tage lang</span></li>
+<li style="display: flex; gap: 16px"><span style="font-family: 'Courier Prime', monospace; color: #D8B36A">02</span><span>Holt über Anzeigen Menschen, die sie noch nie gesehen haben</span></li>
+<li style="display: flex; gap: 16px"><span style="font-family: 'Courier Prime', monospace; color: #D8B36A">03</span><span>Verkauft ihr Hochpreis-Angebot an einem festen Stichtag</span></li>
+<li style="display: flex; gap: 16px"><span style="font-family: 'Courier Prime', monospace; color: #D8B36A">04</span><span>Plant ihren Umsatz, bevor die Cashflow-Kampagne startet</span></li>
+<li style="display: flex; gap: 16px"><span style="font-family: 'Courier Prime', monospace; color: #D8B36A">05</span><span>Hat zwischen den Cashflow-Kampagnen Zeit für Kundinnen und Familie</span></li>
+</ol>
+</div>
+</article>
+
+</div>
+</div>
+</section>

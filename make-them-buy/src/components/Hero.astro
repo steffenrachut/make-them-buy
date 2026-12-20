@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../assets/hero.jpg';
+---
+<section style="position: relative; min-height: 1060px; background: #140A07; color: #F3EDE0; font-family: Inter, sans-serif; overflow: hidden; display: flex; flex-direction: column">
+
+<Image src={hero} widths={[640, 960, 1280, 1920]} sizes="(max-width: 899px) 1px, 100vw" quality={72} loading="eager" fetchpriority="high" alt="Verena Kemperling und Steffen Rachut im Konferenzraum des Hauses" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 30%" />
+
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #140A07 0%, rgba(20,10,7,0.94) 28%, rgba(20,10,7,0.55) 52%, rgba(20,10,7,0) 78%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 260px; pointer-events: none; background: linear-gradient(180deg, rgba(20,10,7,0) 0%, #140A07 88%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 160px; pointer-events: none; background: linear-gradient(180deg, rgba(20,10,7,0.85) 0%, rgba(20,10,7,0) 100%)"></div>
+
+<div style="position: relative; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 32px 5vw 0">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-family: 'Bodoni Moda', serif; font-size: 20px; letter-spacing: .2em; color: #D8B36A">KEMPERLING &amp; RACHUT</div>
+<div style="font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: .18em; color: #E9DFCB">PRÄSENTIERT VON THE SOCIAL. ACADEMY</div>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<span style="display: inline-flex; align-items: center; gap: 8px; background: #B3261E; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: .18em; padding: 8px 18px; border-radius: 999px"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span>LIVE</span>
+<span style="font-size: 15px; color: #F3EDE0">Online-Event über Zoom</span>
+</div>
+</div>
+
+<div style="position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 40px 5vw 32px; max-width: 720px; box-sizing: border-box">
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #E9DFCB">Die neue 5-Tage-Challenge für Coaches, Beraterinnen und Expertinnen<br>vom 1. bis 5. Februar 2027</p>
+<h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(60px, 8.4vw, 122px); line-height: .92; letter-spacing: -.01em; color: #FFFFFF">Make.<br>Them.<br><span style="font-style: italic; color: #E0483D">Buy.</span></h1>
+<p style="margin: 0; font-size: 22px; line-height: 1.45; max-width: 560px; color: #F3EDE0">Du hast kein Sichtbarkeitsproblem. Du hast keine Cashflow-Kampagne. Fünf Tage im Haus Kemperling &amp; Rachut, und du baust deine erste.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+<a class="cta" href="#platz">GRATIS PLATZ SICHERN</a>
+<span style="font-family: 'Courier Prime', monospace; font-size: 15px; color: #E9DFCB">Fünf Tage. Deine Cashflow-Kampagne. Kostenlos.</span>
+</div>
+</div>
+
+<div style="position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; padding: 0 5vw 40px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px; font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: .16em; color: #D8B36A"><span aria-hidden="true" style="display: inline-block; width: 48px; height: 1px; background: #D8B36A"></span>DIE TÜREN ÖFFNEN IN</div>
+<div style="display: flex; gap: 34px; flex-wrap: wrap">
+<div><div data-cd="d" style="font-family: 'Bodoni Moda', serif; font-size: 54px; line-height: 1; color: #FFFFFF">00</div><div style="font-size: 12px; letter-spacing: .16em; color: #E9DFCB; margin-top: 6px">TAGE</div></div>
+<div><div data-cd="h" style="font-family: 'Bodoni Moda', serif; font-size: 54px; line-height: 1; color: #FFFFFF">00</div><div style="font-size: 12px; letter-spacing: .16em; color: #E9DFCB; margin-top: 6px">STUNDEN</div></div>
+<div><div data-cd="m" style="font-family: 'Bodoni Moda', serif; font-size: 54px; line-height: 1; color: #FFFFFF">00</div><div style="font-size: 12px; letter-spacing: .16em; color: #E9DFCB; margin-top: 6px">MINUTEN</div></div>
+<div><div data-cd="s" style="font-family: 'Bodoni Moda', serif; font-size: 54px; line-height: 1; color: #FFFFFF">00</div><div style="font-size: 12px; letter-spacing: .16em; color: #E9DFCB; margin-top: 6px">SEKUNDEN</div></div>
+</div>
+</div>
+<div style="font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: .2em; color: #CFC4AE; text-align: right">EIN FILM VON KEMPERLING &amp; RACHUT · IN FÜNF AKTEN · FEBRUAR 2027</div>
+</div>
+
+</section>
