@@ -13,6 +13,7 @@ import WasWaereWenn from './sektionen/13-WasWaereWenn.astro';
 import Abschluss from './sektionen/14-Abschluss.astro';
 import Faq from './sektionen/15-Faq.astro';
 import Fuss from './sektionen/16-Fuss.astro';
+import TicketLeiste from './teile/TicketLeiste.astro';
 const { ton = 'dunkel' } = Astro.props; // Ton der ersten zwei Sektionen
 ---
 <Hero ton={ton} />
@@ -31,3 +32,4 @@ const { ton = 'dunkel' } = Astro.props; // Ton der ersten zwei Sektionen
 		<Faq />
 	</main>
 	<Fuss />
+	<TicketLeiste />

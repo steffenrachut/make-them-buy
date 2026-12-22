@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm ci --prefix ../make-them-buy-2",
-  "buildCommand": "npm run build --prefix ../make-them-buy-2 && rm -rf dist && cp -R ../make-them-buy-2/dist dist",
+  "installCommand": "npm ci && npm ci --prefix ../make-them-buy-2",
+  "buildCommand": "npm run build && if [ \"$VERCEL_ENV\" = preview ]; then npm run build --prefix ../make-them-buy-2 && rm -rf dist && cp -R ../make-them-buy-2/dist dist; fi",
   "outputDirectory": "dist"
 }

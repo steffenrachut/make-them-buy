@@ -84,7 +84,7 @@ const lage = ([x, y]: number[]) => [['d', D], ['m', M]].map(([k, a]: any) =>
 		:global(html.motion) section { height: calc(100svh + 5 * 48svh + 36svh); }
 		:global(html.motion) .stand { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 		:global(html.motion) .wand { position: absolute; left: 0; width: 100%; bottom: 0; margin: 0; }
-		:global(html.motion) .kalender { position: absolute; left: var(--rand); right: var(--rand); bottom: 20px; margin: 0; padding: 0; perspective: 1400px; filter: drop-shadow(0 16px 22px rgb(20 19 18 / .32)); }
+		:global(html.motion) .kalender { position: absolute; left: var(--rand); right: var(--rand); bottom: calc(86px + env(safe-area-inset-bottom)); margin: 0; padding: 0; perspective: 1400px; filter: drop-shadow(0 16px 22px rgb(20 19 18 / .32)); }
 		/* Rest des Blocks */
 		:global(html.motion) .kalender::before { content: ''; position: absolute; inset: 0 0 -6px; background: linear-gradient(#b9b5ae, #b9b5ae) bottom / 100% 3px no-repeat, #dedbd6; }
 		/* Bindung bleibt stehen, nur das Blatt reißt ab */
@@ -102,7 +102,7 @@ const lage = ([x, y]: number[]) => [['d', D], ['m', M]].map(([k, a]: any) =>
 	}
 	@media (min-height: 680px) and (min-width: 900px) {
 		:global(html.motion) .wand { --w: max(100vw, 132svh); width: var(--w); left: auto; right: 0; bottom: auto; top: calc(var(--oben) + 1.92 * var(--fs) + 16px - .13 * var(--w)); } /* erste Blattreihe direkt unter dem Titel */
-		:global(html.motion) .kalender { left: var(--rand); right: auto; width: clamp(400px, 34vw, 560px); bottom: 9svh; }
+		:global(html.motion) .kalender { left: var(--rand); right: auto; width: clamp(400px, 34vw, 560px); bottom: max(9svh, 90px); } /* Platz für die Ticket-Leiste */
 		:global(html.motion) li { min-height: min(54svh, 500px); align-content: space-between; padding: 54px 40px 36px; }
 		:global(html.motion) .zahl { font-size: clamp(96px, 17svh, 160px); }
 		:global(html.motion) h3 { font-size: clamp(24px, 2.2vw, 34px); }
