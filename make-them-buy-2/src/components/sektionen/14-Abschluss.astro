@@ -1,15 +1,15 @@
 ---
-// 14 Abschluss · Tor mit Ticket über die volle Fläche, Frage links, Uhr und Knopf rechts (Figma 796:964 + 796:971)
+// 14 Abschluss · Verena reicht das rote Ticket, Steffen steht hinter ihr, dasselbe Büro wie im Hero. Text links (abschluss_bild.py)
 import { Image, getImage } from 'astro:assets';
-import desktop from '../../assets/tor/desktop.jpg';
-import mobile from '../../assets/tor/mobile.jpg';
+import desktop from '../../assets/abschluss/duo-desktop.jpg';
+import mobile from '../../assets/abschluss/duo-mobile.jpg';
 import TicketKnopf from '../teile/TicketKnopf.astro';
 import { event } from '../../data/event';
 const klein = await getImage({ src: mobile, width: 1200, quality: 84 });
 const felder = [['tage', 'Tage'], ['stunden', 'Stunden'], ['minuten', 'Minuten'], ['sekunden', 'Sekunden']];
 ---
 <section id="abschluss" data-sektion="14">
-	<picture><source media="(max-width: 899px)" srcset={klein.src} /><Image src={desktop} alt="Grafik: Frau geht mit erhobenem Ticket durch ein helles Tor" widths={[1300, 1950, 2600]} sizes="100vw" quality={84} /></picture>
+	<picture><source media="(max-width: 899px)" srcset={klein.src} /><Image src={desktop} alt="Verena Kemperling hält ein rotes Ticket entgegen, hinter ihr steht Steffen Rachut" widths={[1440, 1920, 2752]} sizes="100vw" quality={84} /></picture>
 	<h2>Bist du bereit für das nächste Level?</h2>
 	<div class="kauf">
 		<p class="satz">Dann buche dir jetzt dein Ticket.</p>
@@ -35,22 +35,24 @@ const felder = [['tage', 'Tage'], ['stunden', 'Stunden'], ['minuten', 'Minuten']
 		section { display: grid; }
 		h2, .kauf { position: relative; z-index: 1; }
 		h2 { grid-row: 1; } picture { grid-row: 2; margin-top: 12px; } .kauf { grid-row: 3; }
-		picture { position: relative; aspect-ratio: 1200 / 1180; }
-		picture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--tinte), transparent 34%, transparent 82%, var(--tinte)); }
+		picture { position: relative; aspect-ratio: 1260 / 1480; }
+		picture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--tinte), transparent 14%, transparent 74%, var(--tinte) 98%); }
 	}
 	@media (min-width: 900px) {
-		section { display: grid; grid-template-columns: 1fr 1fr; gap: 22vw; align-items: center; min-height: min(50vw, 1000px); padding: 80px var(--rand); }
+		section { display: grid; grid-template-columns: minmax(0, 40%); align-content: center; gap: 34px; min-height: min(52vw, 1080px); padding: 80px var(--rand); }
 		picture { position: absolute; inset: 0; }
-		picture :global(img) { height: 100%; object-fit: cover; object-position: 50% 100%; }
-		picture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 19 18 / .72), rgb(20 19 18 / .28) 38%, transparent 44% 56%, rgb(20 19 18 / .28) 62%, rgb(20 19 18 / .72)); }
+		picture :global(img) { height: 100%; object-fit: cover; object-position: 100% 30%; }
+		picture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 19 18 / .94), rgb(20 19 18 / .8) 30%, rgb(20 19 18 / .3) 47%, transparent 56%), linear-gradient(var(--tinte), transparent 14%, transparent 88%, rgb(20 19 18 / .7)); }
 		h2, .kauf { position: relative; padding: 0; }
-		.satz { font-size: clamp(26px, 2.1vw, 36px); }
+		h2 { font-size: clamp(40px, 4.6vw, 76px); }
+		.satz { font-size: clamp(24px, 1.9vw, 32px); }
+		.uhr { max-width: 400px; }
 		.kauf :global(.knopf) { justify-self: start; }
 		.feld b { font-size: clamp(40px, 3.3vw, 48px); }
 	}
-	/* Beim Hereinkommen fährt die Kamera langsam auf das Tor zu */
-	:global(html.motion) picture :global(img) { transform-origin: 50% 88%; transition: transform 2600ms cubic-bezier(.2, .6, .2, 1); }
-	:global(html.motion) picture.da :global(img) { transform: scale(1.09); }
+	/* Beim Hereinkommen fährt die Kamera langsam auf das Ticket zu */
+	:global(html.motion) picture :global(img) { transform-origin: 64% 54%; transition: transform 2600ms cubic-bezier(.2, .6, .2, 1); }
+	:global(html.motion) picture.da :global(img) { transform: scale(1.045); }
 </style>
 <script>
 	const bild = document.querySelector('#abschluss picture')!;
