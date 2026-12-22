@@ -1,2 +1,2 @@
-// Termin steht noch nicht fest. Sobald er da ist: start als ISO-Datum mit Zeitzone eintragen, dann läuft der Countdown.
-export const event = { start: '', anzeige: 'XX. Monat', von: 'XX.', bis: 'XX. Monat', zeitraum: 'XX.–XX. Monat 2027', ticketLink: '#' };
+// Termin: 1. bis 5. Februar 2027, täglich ab 10 Uhr. start = Beginn von Tag 1 (deutsche Zeit), daran hängen alle Countdowns.
+export const event = { start: '2027-02-01T10:00:00+01:00', anzeige: '1. Februar', von: '1.', bis: '5. Februar', zeitraum: '1.–5. Februar 2027', ticketLink: '#' };

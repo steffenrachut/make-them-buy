@@ -1,5 +1,5 @@
 ---
-// 13 Was wäre wenn… (Figma 796:939 / 796:1234) · Titel und Hängematte bleiben stehen, Aussagen werden beim Lesen dunkel
+// 13 Was wäre wenn… (Figma 796:939 / 796:1234) · Titel und Hängematte bleiben stehen, die Aussage auf Lesehöhe ist rot, gelesene sind schwarz
 import { Image } from 'astro:assets';
 import haengematte from '../../assets/wunsch/haengematte.jpg';
 const saetze = [
@@ -39,10 +39,22 @@ const saetze = [
 		li { padding-block: 30px; font-size: clamp(22px, 1.95vw, 30px); }
 		li:first-child { padding-top: 0; }
 	}
-	:global(html.motion) li { color: #8b867d; transition: color 500ms ease; }
+	:global(html.motion) li { color: #757068; transition: color 260ms ease; }
 	:global(html.motion) li.da { color: var(--tinte); }
+	:global(html.motion) li.jetzt { color: var(--rot); } /* Lesehilfe: genau eine Aussage ist rot */
 </style>
 <script>
-	const io = new IntersectionObserver((xs) => xs.forEach((x) => x.target.classList.toggle('da', x.isIntersecting || x.boundingClientRect.top < 0)), { rootMargin: '0px 0px -34% 0px' });
-	document.querySelectorAll('#was-waere-wenn li').forEach((l) => io.observe(l));
+	const saetze = [...document.querySelectorAll<HTMLElement>('#was-waere-wenn li')];
+	let wartet = false;
+	const pruefen = () => {
+		wartet = false;
+		const linie = innerHeight * 0.52;
+		const oben = saetze.map((l) => l.getBoundingClientRect().top);
+		const n = saetze.at(-1)!.getBoundingClientRect().bottom < linie ? saetze.length : oben.filter((y) => y <= linie).length - 1;
+		saetze.forEach((l, i) => { l.classList.toggle('jetzt', i === n); l.classList.toggle('da', i < n); });
+	};
+	const anfragen = () => { if (!wartet) { wartet = true; requestAnimationFrame(pruefen); } };
+	addEventListener('scroll', anfragen, { passive: true });
+	addEventListener('resize', anfragen);
+	pruefen();
 </script>

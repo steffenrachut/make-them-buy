@@ -30,3 +30,5 @@ ul, ol { list-style: none; padding: 0; }
 b { font-weight: 700; }
 button { font: inherit; }
 h2, h3 { font-family: var(--f-titel); }
+p, li { text-wrap: pretty; }
+::selection { background: var(--rot); color: #fff; }

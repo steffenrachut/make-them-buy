@@ -15,8 +15,8 @@ npm run dev
 
 Eigenes Projekt aus diesem Repo anlegen und als „Root Directory“ `make-them-buy-2` wählen.
 
-- `/` helle Fassung der ersten zwei Sektionen
-- `/dunkel/` dunkle Fassung zum Vergleich
+- `/` Hauptfassung (erste zwei Sektionen dunkel)
+- `/hell/` helle Fassung zum Vergleich
 
 ## Aufbau
 

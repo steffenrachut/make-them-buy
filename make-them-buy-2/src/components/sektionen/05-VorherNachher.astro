@@ -120,7 +120,7 @@ const nachher = [
 	.ebene { position: absolute; }
 	.figur { width: 100%; height: 100%; }
 
-	.pfeil { position: absolute; z-index: 3; width: 36px; height: 36px; left: calc(50% - 18px); top: calc(var(--t) + 72px); }
+	.pfeil { position: absolute; z-index: 3; width: 36px; height: 36px; left: calc(50% - 18px); top: calc(var(--t) + 10px + .9 * var(--wort) + 55.4vw - 18px); } /* sitzt auf der Nahtstelle: graue Linie → Pfeil → rote Welle */
 
 	.punkte { position: relative; margin-top: -2px; /* gegen Haarlinie bei halben Pixeln */ grid-column: 1 / -1; padding: 28px var(--rand) 40px; }
 	/* Mobil stehen die Nachher-Punkte weit unter der Grafik, deshalb das Wort noch einmal klein */
@@ -140,7 +140,7 @@ const nachher = [
 		.ausschnitt { aspect-ratio: 720 / 420; }
 		.leinwand { width: 100%; top: -1.28%; } .vorher .leinwand, .nachher .leinwand { left: 0; }
 		.ende { --l: 1290; --b: 630; } .rot { --l: 0; --b: 1920; }
-		.pfeil { width: 56px; height: 56px; left: calc(50% - 28px); top: calc(var(--t) + 32px + .45 * var(--wort) - 28px); }
+		.pfeil { width: 56px; height: 56px; left: calc(50% - 28px); top: calc(var(--t) + 28px + 25.1vw - 28px); }
 		.punkte { grid-column: 1; padding: 20px 70px 88px var(--rand); }
 		.punkte.nachher { grid-column: 2; padding: 20px var(--rand) 88px 70px; }
 		ul { gap: 20px; font-size: 17px; max-width: 500px; }

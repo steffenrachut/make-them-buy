@@ -5,7 +5,7 @@ import gangHell from '../../assets/buy/gang-hell.jpg';
 import figurHell from '../../assets/buy/figur-hell.png';
 import gangDunkel from '../../assets/buy/gang.jpg';
 import figurDunkel from '../../assets/buy/figur.png';
-const { ton = 'hell' } = Astro.props;
+const { ton = 'dunkel' } = Astro.props;
 const [gang, figur] = ton === 'hell' ? [gangHell, figurHell] : [gangDunkel, figurDunkel];
 ---
 <section id="exklusiv" data-sektion="02" class={ton}>
@@ -21,7 +21,7 @@ const [gang, figur] = ton === 'hell' ? [gangHell, figurHell] : [gangDunkel, figu
 	</div>
 </section>
 <style>
-	section { --grund: var(--tinte); --akzent: #ff3b30; --leise: #c9c4bb; background: var(--grund); color: var(--off-white); overflow: clip; }
+	section { --grund: var(--tinte); --akzent: var(--rot); --leise: #c9c4bb; background: var(--grund); color: var(--off-white); overflow: clip; }
 	.hell { --grund: var(--off-white); --akzent: var(--rot); --leise: #4b4843; color: var(--tinte); }
 	.bild { position: relative; aspect-ratio: 390 / 500; overflow: hidden; }
 	.szene { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 2688 / 1520; translate: -49.65% 0; }

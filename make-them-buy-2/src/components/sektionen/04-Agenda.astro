@@ -41,7 +41,7 @@ const HOCH = '(max-width: 999px), (max-aspect-ratio: 6/5)';
 							<Image class="q" src={breit[i]} alt={t.alt} widths={[600, 1200]} sizes="600px" />
 						)}
 					</div>
-					<p class="termin">XX. Monat · 10:00-13:00 Uhr</p>
+					<p class="termin">{i + 1}. Februar · 10:00–13:00 Uhr</p>
 					<ul>{t.punkte.map((p) => <li set:html={p} />)}</ul>
 					</div></div>
 				</article>
