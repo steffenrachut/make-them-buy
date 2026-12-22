@@ -36,6 +36,7 @@ const felder = [['tage', 'Tage'], ['stunden', 'Stunden'], ['minuten', 'Minuten']
 <style>
 	header { --grund: var(--tinte); --schrift: var(--off-white); --leise: #c9c4bb; position: relative; overflow: clip; background: var(--grund); color: var(--schrift); }
 	.hell { --grund: var(--off-white); --schrift: var(--tinte); --leise: #5f5b55; }
+	header:not(.hell) .info { background: none; } /* Licht aus 02 läuft unter den Infos herein */
 	.hell .leiste img { filter: brightness(0); }
 	.leiste { position: relative; z-index: 2; display: grid; gap: 6px; padding: 12px var(--rand); background: var(--grund); font-size: 14px; line-height: 1.35; }
 	.leiste img { width: 68px; height: auto; }

@@ -1,9 +1,9 @@
 ---
 // 02 Übergang BUY · die mittlere Schlange läuft endlos ins Ticket (Figma 770:1252 / 770:1178). Ebenen: rest_grafiken.py
 import { Image } from 'astro:assets';
-import gangHell from '../../assets/buy/gang-hell.jpg';
+import gangHell from '../../assets/buy/gang-hell-weit.jpg';
 import figurHell from '../../assets/buy/figur-hell.png';
-import gangDunkel from '../../assets/buy/gang.jpg';
+import gangDunkel from '../../assets/buy/gang-weit.jpg';
 import figurDunkel from '../../assets/buy/figur.png';
 const { ton = 'dunkel' } = Astro.props;
 const [gang, figur] = ton === 'hell' ? [gangHell, figurHell] : [gangDunkel, figurDunkel];
@@ -11,7 +11,7 @@ const [gang, figur] = ton === 'hell' ? [gangHell, figurHell] : [gangDunkel, figu
 <section id="exklusiv" data-sektion="02" class={ton}>
 	<div class="bild" aria-hidden="true">
 		<div class="szene">
-			<Image src={gang} alt="" widths={[1344, 2016, 2688]} sizes="(min-width: 768px) 100vw, 230vw" quality={84} />
+			<Image src={gang} alt="" widths={[1344, 2016, 2688]} sizes="(min-width: 768px) 122vw, 260vw" quality={84} />
 			<div class="spur"><div class="zug" style={`aspect-ratio:${figur.width}/${figur.height * 10};background-image:url("${figur.src}")`}></div></div>
 		</div>
 	</div>
@@ -23,22 +23,24 @@ const [gang, figur] = ton === 'hell' ? [gangHell, figurHell] : [gangDunkel, figu
 <style>
 	section { --grund: var(--tinte); --akzent: var(--rot); --leise: #c9c4bb; background: var(--grund); color: var(--off-white); overflow: clip; }
 	.hell { --grund: var(--off-white); --akzent: var(--rot); --leise: #4b4843; color: var(--tinte); }
-	.bild { position: relative; aspect-ratio: 390 / 500; overflow: hidden; }
-	.szene { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 2688 / 1520; translate: -49.65% 0; }
+	/* Bild beginnt schon unter den Hero-Infos (negativer Abstand) und taucht dort aus dem Dunkel auf */
+	.bild { position: relative; height: 158vw; margin-top: -30vw; overflow: hidden; pointer-events: none; }
+	.szene { position: absolute; top: 0; left: 50%; width: 260vw; aspect-ratio: 2688 / 1880; translate: -49.65% 0; }
 	.szene :global(img) { width: 100%; height: 100%; }
-	/* Spur: x 1262–1406, ab Unterkante Ticket (y 376) von 2688 × 1520 */
-	.spur { position: absolute; left: 46.949%; width: 5.357%; top: 24.8%; bottom: 0; overflow: hidden; mix-blend-mode: multiply; }
+	/* Spur: x 1262–1406, ab Unterkante Ticket (y 736) von 2688 × 1880 (buy_weit.py) */
+	.spur { position: absolute; left: 46.949%; width: 5.357%; top: 39.2%; bottom: 0; overflow: hidden; mix-blend-mode: multiply; }
 	.zug { width: 100%; background-size: 100% auto; }
-	.bild::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--tinte), transparent 16%), linear-gradient(transparent 58%, var(--tinte) 97%), radial-gradient(ellipse 66% 105% at 50% 12%, transparent 20%, rgb(20 19 18 / .5) 62%, var(--tinte) 100%); }
-	.hell .bild::after { background: linear-gradient(var(--off-white), transparent 20%), linear-gradient(transparent 62%, var(--off-white) 97%); }
+	.bild::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 62%, rgb(20 19 18 / .55) 82%, var(--tinte) 98%), radial-gradient(ellipse 92% 60% at 50% 60%, transparent 28%, rgb(20 19 18 / .12) 42%, rgb(20 19 18 / .4) 58%, rgb(20 19 18 / .74) 74%, rgb(20 19 18 / .93) 88%, var(--tinte) 100%); }
+	.hell .bild::after { background: linear-gradient(var(--off-white) 25%, transparent 37%), linear-gradient(transparent 62%, var(--off-white) 97%); }
 	.text { position: relative; padding: 8px var(--rand) 88px; }
 	.hell .text { padding-bottom: 12px; }
 	h2 { font-weight: 900; font-size: var(--titel-m); line-height: 1.04; letter-spacing: -.028em; text-wrap: balance; }
 	em { font-style: normal; color: var(--akzent); }
 	p { margin-top: 22px; font-size: 18px; line-height: 1.5; color: var(--leise); text-wrap: pretty; }
 	@media (min-width: 768px) {
-		.bild { aspect-ratio: 2688 / 1400; }
-		.szene { height: auto; width: 100%; translate: -50% 0; }
+		.bild { height: 66vw; margin-top: -11vw; }
+		.szene { width: 122vw; }
+		section:not(.hell) .bild::after { background: linear-gradient(transparent 62%, rgb(20 19 18 / .55) 82%, var(--tinte) 98%), radial-gradient(ellipse 56% 60% at 50% 60%, transparent 28%, rgb(20 19 18 / .12) 42%, rgb(20 19 18 / .4) 58%, rgb(20 19 18 / .74) 74%, rgb(20 19 18 / .93) 88%, var(--tinte) 100%); }
 		.text { margin-top: -5vw; padding-bottom: 140px; text-align: center; }
 		.hell .text { padding-bottom: 32px; }
 		h2 { max-width: 17em; margin-inline: auto; }
