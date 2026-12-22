@@ -1,0 +1,8 @@
+---
+import { event } from '../../../data/event';
+interface Props { teil: 'zeile' | 'lerne' | 'wann' }
+const { teil } = Astro.props;
+---
+{teil === 'zeile' && <p class="zeile">Exklusive, <b>5-tägige Online-Masterclass</b> für Coaches, Beraterinnen und Expertinnen</p>}
+{teil === 'lerne' && <p class="lerne">Lerne, wie du <b>mit nur 5–6 Cashflow Challenges™ im Jahr</b> planbar Hochpreiskunden gewinnst und dir eine volle <b>Anfragen-Pipeline</b> aufbaust – statt 365 Tage Content zu produzieren und auf Empfehlungen zu hoffen.</p>}
+{teil === 'wann' && <p class="wann"><b>{event.zeitraum}</b> · 10:00 Uhr · Live via Zoom<br />Auf 300 Plätze limitiert.</p>}
