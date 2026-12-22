@@ -3,8 +3,8 @@
 import { Image, getImage } from 'astro:assets';
 import hellGross from '../../assets/hero/hell-desktop.jpg';
 import hellKlein from '../../assets/hero/hell-mobile.jpg';
-import dunkelGross from '../../assets/hero/dunkel-desktop.jpg';
-import dunkelKlein from '../../assets/hero/dunkel-mobile.jpg';
+import dunkelGross from '../../assets/hero/dunkel-raum2-desktop.jpg';
+import dunkelKlein from '../../assets/hero/dunkel-raum2-mobile.jpg';
 import logo from '../../assets/hero/logo.png';
 import TicketKnopf from '../teile/TicketKnopf.astro';
 import { event } from '../../data/event';
@@ -66,7 +66,7 @@ const felder = [['tage', 'Tage'], ['stunden', 'Stunden'], ['minuten', 'Minuten']
 	@media (min-width: 768px) {
 		.leiste { height: 64px; padding-block: 0; grid-template-columns: 1fr auto 1fr; align-items: center; }
 		.buehne { aspect-ratio: 1440 / 512; }
-		.name { display: block; position: absolute; top: 5%; font: 800 clamp(18px, 2vw, 31px)/.95 var(--f-titel); text-transform: uppercase; letter-spacing: -.01em; }
+		.name { display: block; position: absolute; top: 20%; font: 800 clamp(18px, 2vw, 31px)/.95 var(--f-titel); text-transform: uppercase; letter-spacing: -.01em; }
 		.name span { display: block; margin-bottom: 8px; font: 700 14px/1.2 var(--f-schreib); letter-spacing: .06em; }
 		.links { left: var(--rand); } .rechts { right: var(--rand); text-align: right; }
 		.titel { left: 0; right: 0; bottom: 2%; text-align: center; }
@@ -82,7 +82,7 @@ const felder = [['tage', 'Tage'], ['stunden', 'Stunden'], ['minuten', 'Minuten']
 		.lede { font-size: clamp(16px, 1.32vw, 20px); }
 		.termin > p:first-child { font-size: 16px; }
 	}
-	@media (min-width: 768px) and (max-width: 1400px) { .links { left: max(var(--rand), 8.5vw); } .hell .links { left: 12vw; } }
+	@media (min-width: 768px) and (max-width: 1400px) { .hell .links { left: 12vw; } }
 	@media (min-width: 768px) and (max-width: 1099px) { .info { grid-template-columns: 1fr 1fr; } .termin { grid-row: 2; } .kauf { grid-row: span 2; } }
 	/* Kino-Einstieg: Bild startet groß und setzt sich (0–1300 ms), Leiste kommt von oben, Infos von unten (300 ms) */
 	:global(html.motion) .buehne picture { animation: setzen 1400ms 80ms cubic-bezier(.22, 1, .36, 1) both; transform-origin: 50% 0; }

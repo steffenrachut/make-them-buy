@@ -48,9 +48,9 @@ const saetze = [
 	let wartet = false;
 	const pruefen = () => {
 		wartet = false;
-		const linie = innerHeight * 0.52;
-		const oben = saetze.map((l) => l.getBoundingClientRect().top);
-		const n = saetze.at(-1)!.getBoundingClientRect().bottom < linie ? saetze.length : oben.filter((y) => y <= linie).length - 1;
+		const linie = innerHeight * 0.4;
+		// Immer genau eine Aussage: vor der ersten schon die erste, nach der letzten weiter die letzte
+		const n = Math.max(0, saetze.filter((l) => l.getBoundingClientRect().top <= linie).length - 1);
 		saetze.forEach((l, i) => { l.classList.toggle('jetzt', i === n); l.classList.toggle('da', i < n); });
 	};
 	const anfragen = () => { if (!wartet) { wartet = true; requestAnimationFrame(pruefen); } };
