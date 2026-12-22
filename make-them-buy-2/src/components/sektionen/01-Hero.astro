@@ -1,0 +1,94 @@
+---
+// 01 Hero · Titelkarte (Figma 770:1192 / 770:1126) mit Kino-Einstieg aus 02 Output/Motion
+import { Image, getImage } from 'astro:assets';
+import hellGross from '../../assets/hero/hell-desktop.jpg';
+import hellKlein from '../../assets/hero/hell-mobile.jpg';
+import dunkelGross from '../../assets/hero/dunkel-desktop.jpg';
+import dunkelKlein from '../../assets/hero/dunkel-mobile.jpg';
+import logo from '../../assets/hero/logo.png';
+import TicketKnopf from '../teile/TicketKnopf.astro';
+import { event } from '../../data/event';
+const { ton = 'hell' } = Astro.props; // 'hell' oder 'dunkel'; Bilder: hero_raum_serie.py
+const desktop = ton === 'hell' ? hellGross : dunkelGross;
+const klein = await getImage({ src: ton === 'hell' ? hellKlein : dunkelKlein, width: 1170, quality: 82 });
+const felder = [['tage', 'Tage'], ['stunden', 'Stunden'], ['minuten', 'Minuten'], ['sekunden', 'Sekunden']];
+---
+<header id="hero" data-sektion="01" class={ton}>
+	<div class="leiste"><Image src={logo} alt="the social. Academy" width={160} /><p>Exklusive, <b>5-tägige Online-Masterclass</b> für Coaches, Beraterinnen und Expertinnen</p></div>
+	<div class="buehne">
+		<picture><source media="(max-width: 767px)" srcset={klein.src} /><Image src={desktop} alt="Verena Kemperling und Steffen Rachut" widths={[1024, 1440, 1920, 2880]} sizes="100vw" quality={84} loading="eager" fetchpriority="high" /></picture>
+		<p class="name links"><span>Gastgeber</span>Verena <br />Kemperling</p>
+		<p class="name rechts"><span>Gastgeber</span>Steffen <br />Rachut</p>
+		<div class="titel"><p class="live">Live via Zoom</p><h1>Make. <br />Them. <br /><em>Buy.</em></h1></div>
+	</div>
+	<div class="info">
+		<p class="lede">Lerne, wie du <b>mit nur 5–6 Cashflow Challenges™ im Jahr</b> planbar Hochpreiskunden gewinnst und dir eine volle <b>Anfragen-Pipeline</b> aufbaust – statt 365 Tage Content zu produzieren und auf Empfehlungen zu hoffen.</p>
+		<div class="termin"><p>{event.zeitraum}<br />10:00 Uhr · Live via Zoom</p><p class="limit"><i></i>Auf 300 Plätze limitiert.</p></div>
+		<div class="kauf">
+			<TicketKnopf />
+			<p class="stern"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>4,8</b> · 293 Bewertungen auf Trustpilot</p>
+			<div class="uhr" data-start={event.start} role="timer" aria-label={`Event startet am ${event.anzeige}`}><p class="am">Event startet am {event.anzeige}</p>{felder.map(([k, n]) => <p class="feld"><b data-feld={k}>00</b><span>{n}</span></p>)}</div>
+		</div>
+	</div>
+</header>
+<style>
+	header { --grund: var(--tinte); --schrift: var(--off-white); --leise: #c9c4bb; position: relative; overflow: clip; background: var(--grund); color: var(--schrift); }
+	.hell { --grund: var(--off-white); --schrift: var(--tinte); --leise: #5f5b55; }
+	.hell .leiste img { filter: brightness(0); }
+	.leiste { position: relative; z-index: 2; display: grid; gap: 6px; padding: 12px var(--rand); background: var(--grund); font-size: 14px; line-height: 1.35; }
+	.leiste img { width: 68px; height: auto; }
+	.buehne { position: relative; aspect-ratio: 390 / 500; }
+	.buehne picture, .buehne picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+	.name { display: none; }
+	.titel { position: absolute; left: var(--rand); bottom: 0; }
+	.live { color: var(--off-white); display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 99px; background: var(--rot); font: 700 13px/1.2 var(--f-schreib); letter-spacing: .04em; text-transform: uppercase; }
+	.live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+	h1 { margin: 10px 0 0 -.05em; font: 900 27vw/.8 var(--f-titel); letter-spacing: -.055em; text-transform: uppercase; }
+	em { font-style: normal; color: var(--rot); }
+	.info { position: relative; z-index: 2; display: grid; gap: 28px; padding: 22px var(--rand) 56px; background: var(--grund); }
+	.kauf { display: grid; gap: 16px; order: -1; }
+	.lede { font-size: 18px; line-height: 1.5; }
+	.termin > p:first-child { font: 700 17px/1.5 var(--f-schreib); }
+	.limit, .stern { display: flex; align-items: center; gap: 9px; margin-top: 10px; font-size: 15px; }
+	.stern { margin: 0; gap: 5px; white-space: nowrap; font-size: 14px; }
+	.limit i { flex: none; width: 8px; height: 8px; background: var(--rot); }
+	.stern span { display: flex; gap: 2px; margin-right: 4px; }
+	.stern i { position: relative; width: 17px; height: 17px; background: #00b67a; }
+	.stern i::after { content: ''; position: absolute; inset: 14%; background: #fff; clip-path: polygon(50% 0, 62% 35%, 100% 35%, 69% 57%, 81% 95%, 50% 72%, 19% 95%, 31% 57%, 0 35%, 38% 35%); }
+	.uhr { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 0; margin-top: 6px; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--schrift) 25%, transparent); }
+	.am { grid-column: 1 / -1; font-size: 14px; color: var(--leise); }
+	.feld b { display: block; font: 800 36px/1 var(--f-plakat); letter-spacing: -.03em;  font-variant-numeric: tabular-nums; }
+	.feld span { font-size: 13px; color: var(--leise); }
+	/* Hell: Foto endet mit gerader Kante, der Titel steht darunter auf dem Papier (dunkle Schrift auf dunklen Anzügen wäre unlesbar) */
+	.hell .buehne { aspect-ratio: auto; }
+	.hell picture { position: relative; display: block; aspect-ratio: 1170 / 960; overflow: hidden; }
+	.hell .titel { position: relative; left: auto; right: auto; bottom: auto; padding: 0 var(--rand); margin-top: -14px; }
+	@media (min-width: 768px) {
+		.leiste { height: 64px; padding-block: 0; grid-template-columns: 1fr auto 1fr; align-items: center; }
+		.buehne { aspect-ratio: 1440 / 512; }
+		.name { display: block; position: absolute; top: 20%; font: 800 clamp(18px, 2vw, 31px)/.95 var(--f-titel); text-transform: uppercase; letter-spacing: -.01em; }
+		.name span { display: block; margin-bottom: 8px; font: 700 14px/1.2 var(--f-schreib); letter-spacing: .06em; }
+		.links { left: var(--rand); } .rechts { right: var(--rand); text-align: right; }
+		.titel { left: 0; right: 0; bottom: 2%; text-align: center; }
+		.live, h1 br { display: none; }
+		h1 { margin: 0; font: 900 11.1vw/.86 var(--f-titel); letter-spacing: -.055em; white-space: nowrap; }
+		.info { grid-template-columns: 1.25fr .8fr 1fr; gap: clamp(24px, 4vw, 56px); padding-block: 32px 64px; }
+		.hell picture { aspect-ratio: 2880 / 880; }
+		.hell .name { top: 4.5%; }
+		.hell .links { left: max(var(--rand), 10.4vw); }
+		.hell .titel { margin-top: 1.7vw; padding: 0; }
+		.kauf { order: 0; }
+		.kauf :global(.knopf) { justify-content: space-between; }
+		.lede { font-size: clamp(16px, 1.32vw, 20px); }
+		.termin > p:first-child { font-size: 16px; }
+	}
+	@media (min-width: 768px) and (max-width: 1400px) { .hell .links { left: 12vw; } }
+	@media (min-width: 768px) and (max-width: 1099px) { .info { grid-template-columns: 1fr 1fr; } .termin { grid-row: 2; } .kauf { grid-row: span 2; } }
+	/* Kino-Einstieg: Bild startet groß und setzt sich (0–1300 ms), Leiste kommt von oben, Infos von unten (300 ms) */
+	:global(html.motion) .buehne picture { animation: setzen 1400ms 80ms cubic-bezier(.22, 1, .36, 1) both; transform-origin: 50% 0; }
+	:global(html.motion) .leiste { animation: herab 900ms 250ms cubic-bezier(.22, 1, .36, 1) both; }
+	:global(html.motion) .info { animation: hoch 1000ms 250ms cubic-bezier(.22, 1, .36, 1) both; }
+	@keyframes setzen { from { transform: scale(1.22); } }
+	@keyframes herab { from { transform: translateY(-100%); } }
+	@keyframes hoch { from { transform: translateY(38vh); } }
+</style>

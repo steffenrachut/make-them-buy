@@ -1,0 +1,15 @@
+/* Alle versteckten Startzustände hängen an html.motion. Die Klasse setzt nur das Skript in Base.astro:
+   ohne JavaScript, bei „Bewegung reduzieren“ und mit ?capture steht alles sofort im Endzustand. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ueber: min(100svh, 860px); /* so weit liegt 05 über der stehenden Bühne von 04 */
+  --ease-flaeche: cubic-bezier(0.32, 0.72, 0, 1);
+}
+/* Farbwechsel: eine feste rote Fläche hinter der Seite blendet ein und aus */
+.farbgrund { display: none; }
+html.motion .farbgrund {
+  display: block; position: fixed; inset: 0; z-index: -1; background: var(--rot);
+  opacity: 0; transition: opacity 550ms ease;
+}
+html.motion.ist-rot .farbgrund { opacity: 1; }

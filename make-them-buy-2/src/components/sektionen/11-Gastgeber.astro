@@ -1,0 +1,70 @@
+---
+// 11 Gastgeber · Pitch-Board (Figma 799:1377, 796:893 / 796:1188): Fotos hängen an roten Nadeln und blenden ruhig ein
+import { Image } from 'astro:assets';
+import verena from '../../assets/gastgeber/verena.jpg';
+import steffen from '../../assets/gastgeber/steffen.jpg';
+// Copy 1:1 von der Live-Seite; „Gastgeber“ steht dort über jedem Namen, hier einmal als Sektionstitel.
+const gastgeber = [
+	{ vor: 'Verena', nach: 'Kemperling', foto: verena, bio: [
+		'Während die meisten noch versuchen, über Content sichtbar zu werden, hat Verena Kemperling ein System aufgebaut, das planbar Nachfrage erzeugt und regelmäßig <span style="white-space:nowrap">6- und 7-stellige</span> Launches ermöglicht.',
+		'Seit 2022 ist ihr Unternehmen the social. Academy auf <b>über 10&nbsp;Millionen Euro</b> Umsatz gewachsen – getragen von genau diesem Ansatz.',
+		'Heute gehört sie zu den prägendsten Female Brands im deutschsprachigen Raum und zeigt dir, wie du dein Business vom Zufall auf System umstellst.',
+	] },
+	{ vor: 'Steffen', nach: 'Rachut', foto: steffen, bio: [
+		'Steffen ist der strategische Kopf hinter einigen der umsatzstärksten Launches im deutschsprachigen Coaching-Markt.',
+		'Mit seiner Agentur hat er in den letzten Jahren <b>über 30&nbsp;Millionen Euro Werbebudget</b> gesteuert – und dabei ein Muster erkannt: Die erfolgreichsten Female Brands verlassen sich nicht auf Content oder Zufall. Sie nutzen gezielte Cashflow Challenges, um planbar Nachfrage aufzubauen und regelmäßig <b><span style="white-space:nowrap">6- und 7-stellige</span> Umsätze pro Launch zu erzielen.</b>',
+	] },
+];
+---
+<section id="gastgeber" data-sektion="11">
+	<h2>Gastgeber</h2>
+	{gastgeber.map((g) => (
+		<article>
+			<div class="foto">
+				<div class="blatt"><Image src={g.foto} alt={`Porträt von ${g.vor} ${g.nach}`} widths={[400, 700, 1000, 1400]} sizes="(min-width: 700px) 42vw, 88vw" quality={84} /></div>
+				<i class="nadel" aria-hidden="true"></i>
+			</div>
+			<div class="text">
+				<h3><span>{g.vor}</span> <span>{g.nach}</span></h3>
+				{g.bio.map((p) => <p set:html={p} />)}
+			</div>
+		</article>
+	))}
+</section>
+<style>
+	section { padding: 72px var(--rand) 88px; background: var(--tinte); color: var(--off-white); overflow: clip; }
+	h2 { font-weight: 900; font-size: var(--titel-g); line-height: 1; letter-spacing: -.035em; }
+	article { margin-top: 52px; }
+	article + article { margin-top: 88px; }
+	.foto { position: relative; --dreh: -2.2deg; }
+	article:nth-of-type(2) .foto { --dreh: 2deg; }
+	.blatt { padding: 12px; background: var(--off-white); transform-origin: 50% 10px; rotate: var(--dreh); box-shadow: 0 24px 50px rgb(0 0 0 / .45); }
+	.blatt img { width: 100%; height: auto; }
+	.nadel { position: absolute; top: -8px; left: 50%; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #ff6a5e 0 12%, var(--rot) 42%, #8f0000); box-shadow: 3px 7px 7px rgb(0 0 0 / .45); }
+	h3 { margin: 40px 0 22px; font: 800 clamp(38px, 13vw, 88px)/.95 var(--f-plakat); text-transform: uppercase; letter-spacing: -.04em; }
+	h3 span { display: block; }
+	p { max-width: 34em; font-size: 17px; line-height: 1.55; color: #c9c4bb; text-wrap: pretty; }
+	p + p { margin-top: 16px; }
+	p :global(b) { color: var(--off-white); }
+	@media (min-width: 700px) {
+		section { padding-block: 120px 140px; }
+		article { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(36px, 6vw, 88px); align-items: center; margin-top: 72px; }
+		article + article { grid-template-columns: 6fr 5fr; margin-top: clamp(64px, 7vw, 104px); }
+		article:nth-of-type(2) .foto { order: 2; }
+		.blatt { padding: clamp(12px, 1.2vw, 18px); }
+		.nadel { width: 30px; height: 30px; margin-left: -15px; top: -10px; }
+		h3 { margin: 0 0 26px; font-size: clamp(38px, 5.8vw, 86px); }
+	}
+	@media (min-width: 1100px) { p { font-size: 19px; } }
+	/* Bewegung: Foto und Name blenden ruhig ein */
+	:global(html.motion) .foto { opacity: 0; translate: 0 14px; }
+	:global(html.motion) h3 { opacity: 0; }
+	:global(html.motion) .da .foto { opacity: 1; translate: 0 0; transition: opacity 700ms ease, translate 900ms var(--ease-out); }
+	:global(html.motion) .da h3 { opacity: 1; transition: opacity 700ms 120ms ease; }
+</style>
+<script>
+	const io = new IntersectionObserver((xs) => xs.forEach((x) => {
+		if (x.isIntersecting || x.boundingClientRect.top < 0) { x.target.classList.add('da'); io.unobserve(x.target); }
+	}), { rootMargin: '0px 0px -28% 0px' });
+	document.querySelectorAll('#gastgeber article').forEach((a) => io.observe(a));
+</script>

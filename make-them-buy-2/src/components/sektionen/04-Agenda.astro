@@ -1,0 +1,186 @@
+---
+// 04 Agenda · 5 Tage · Sofa im Lichtspot (Figma 808:916 / 810:916)
+import { Image, getImage } from 'astro:assets';
+import { tage } from '../../data/agenda';
+import fotoD from '../../assets/tage/tage-spot-sw-desktop-4k.jpg';
+import fotoM from '../../assets/tage/tage-spot-sw-mobile-4k.jpg';
+import breit1 from '../../assets/tage/agenda-breit-1-hell.jpg';
+import breit2 from '../../assets/tage/agenda-breit-2-hell.jpg';
+import breit3 from '../../assets/tage/agenda-breit-3-hell.jpg';
+
+const breit = [breit1, breit2, breit3];
+const fotoMobil = await getImage({ src: fotoM, format: 'webp', widths: [780, 1170, 1560] });
+const HOCH = '(max-width: 999px), (max-aspect-ratio: 6/5)';
+---
+<section id="agenda" data-sektion="04">
+	<div class="buehne">
+		<div class="foto">
+			<picture>
+				<source media={HOCH} srcset={fotoMobil.srcSet.attribute} sizes="100vw" />
+				<Image src={fotoD} alt="Frau im Anzug mit roten Pumps sitzt auf einem Ledersofa, ihr Schatten fällt in einen runden Lichtspot" widths={[1440, 1920, 2560, 3600]} sizes="max(100vw, 160vh)" loading="eager" />
+			</picture>
+			<span class="dunkel raum" aria-hidden="true"></span>
+			<span class="dunkel alles" aria-hidden="true"></span>
+			<h2>Das erwartet<br />dich in <br class="q" />“Make. <br class="h" />Them. <br class="q" />Buy.”</h2>
+		</div>
+	</div>
+	<ol>
+		{tage.map((t, i) => (
+			<li style={`--i:${i}`}>
+				<article>
+					<div class="kopf">
+						<p class="tag">TAG {i + 1}</p>
+						<h3>{t.titel.replace('[Platzhalter] ', '')}</h3>
+						<button class="auf" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`tag-${i + 1}`} aria-label={`Tag ${i + 1} auf- oder zuklappen`}></button>
+					</div>
+					<div class="falt" id={`tag-${i + 1}`}><div>
+					<div class:list={['bild', { leer: !t.bild }]}>
+						{!t.bild && <p>Bild folgt</p>}
+						{t.bild && (
+							<Image class="h" src={t.bild} alt={t.alt} widths={[480, 700, 960]} sizes="(max-width: 600px) 82vw, 530px" />
+							<Image class="q" src={breit[i]} alt={t.alt} widths={[600, 1200]} sizes="600px" />
+						)}
+					</div>
+					<p class="termin">XX. Monat · 10:00-13:00 Uhr</p>
+					<ul>{t.punkte.map((p) => <li set:html={p} />)}</ul>
+					</div></div>
+				</article>
+			</li>
+		))}
+	</ol>
+</section>
+
+<style>
+	/* --e = Länge eines Figma-Pixels im Foto. Headline und Karten hängen daran, damit sie im Lichtkreis bleiben. */
+	section { --e: calc(100vw / 390); --kopf: 68px; --innen: 22px; position: relative; background: var(--tinte); overflow: clip; }
+	.buehne { position: relative; height: calc(408 * var(--e)); overflow: hidden; }
+	.foto { position: absolute; top: 0; right: 0; width: 100%; height: 100%; }
+	.foto img { width: 100%; height: 100%; object-fit: cover; }
+	.dunkel { display: none; position: absolute; inset: 0; }
+	h2 { position: absolute; left: 58.72%; top: 37.25%; translate: -50% 0; width: max-content; text-align: center; color: var(--rot); font-weight: 900; font-size: calc(33 * var(--e)); line-height: .94; letter-spacing: -.01em; }
+	.q { display: none; }
+
+	ol { position: relative; display: flex; flex-direction: column; gap: 16px; width: min(100% - 32px, 560px); margin: -16px auto 0; padding-bottom: 64px; }
+	/* Roter Kopf trägt Tag + Titel und bleibt im Stapel sichtbar, Bild läuft bis an den Kartenrand */
+	article { display: flex; flex-direction: column; overflow: hidden; background: var(--off-white); box-shadow: 0 14px 30px rgb(0 0 0 / .4); }
+	.kopf { display: flex; align-items: center; gap: 16px; flex: none; height: var(--kopf); padding-inline: var(--innen); background: var(--rot); color: var(--off-white); }
+	.tag { flex: none; font: 800 28px/1 var(--f-plakat); letter-spacing: -.03em; }
+	h3 { font-weight: 800; font-size: 20px; line-height: 1.05; letter-spacing: -.01em; text-wrap: balance; }
+	.bild { position: relative; aspect-ratio: 358 / 230; overflow: hidden; }
+	.bild img { width: 100%; height: 100%; object-fit: cover; }
+	.leer { display: grid; place-items: center; color: var(--vorher-text); font: 700 15px/1 var(--f-schreib); }
+	.falt, .falt > div { display: contents; }
+	.auf { display: none; }
+
+	/* Handy und Hochformat: Tage zum Aufklappen, Tag 1 ist offen. Ohne JavaScript und bei ?capture stehen alle offen. */
+	@media (max-width: 999px), (max-aspect-ratio: 6/5) {
+		.klapp ol { gap: 10px; }
+		.klapp .kopf { position: relative; padding-right: 60px; }
+		.klapp .auf { display: block; position: absolute; inset: 0; width: 100%; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+		.auf::before, .auf::after { content: ''; position: absolute; right: 22px; top: calc(50% - 1.5px); width: 20px; height: 3px; background: var(--off-white); transition: rotate 260ms var(--ease-out); }
+		.auf[aria-expanded=false]::after { rotate: 90deg; }
+		.auf:focus-visible { outline: 3px solid var(--off-white); outline-offset: -6px; }
+		.klapp .falt { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 380ms var(--ease-out), visibility 0s 380ms; }
+		.klapp .falt > div { display: block; min-height: 0; overflow: hidden; }
+		.klapp .kopf:has([aria-expanded=true]) + .falt { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 380ms var(--ease-out), visibility 0s; }
+		.klapp .leer { aspect-ratio: auto; height: 90px; }
+	}
+	.termin { flex: none; padding: 20px var(--innen) 0; font: 700 15px/1.2 var(--f-schreib); }
+	article ul { padding: 14px var(--innen) 30px; }
+	ul { display: grid; gap: 14px; }
+	ul li { position: relative; padding-left: 20px; }
+	ul li::before { content: ''; position: absolute; left: 0; top: .42em; width: 8px; height: 8px; background: var(--rot); }
+
+	/* Querformat ab 1000 px: volle Fensterhöhe, Foto deckt immer, rechts verankert (Lichtkreis bleibt im Bild) */
+	@media (min-width: 1000px) and (min-aspect-ratio: 6/5) {
+		.h { display: none; } .q { display: block; } br.q { display: inline; }
+		section { --e: max(calc(100vw / 1440), calc(100svh / 900)); --kopf: 72px; --innen: 32px; --karte: clamp(540px, 580 * var(--e), 696px); }
+		.buehne { height: 100svh; }
+		.foto { width: calc(1440 * var(--e)); height: calc(900 * var(--e)); top: calc((100svh - 900 * var(--e)) / 2); }
+		h2 { left: 69.1%; top: 20%; font-size: min(72 * var(--e), 96px); line-height: .92; letter-spacing: -.025em; }
+		/* Ruhige Fassung (ohne Bewegung): Karten stehen unter der Bühne nebeneinander */
+		ol { flex-flow: row wrap; justify-content: center; gap: 24px; width: auto; margin: 0; padding: 48px var(--rand) 96px; }
+		ol > li { width: min(520px, 50% - 12px); }
+		article { height: 100%; box-shadow: 0 -10px 28px rgb(0 0 0 / .45), 0 18px 40px rgb(0 0 0 / .4); }
+		.tag { font-size: 34px; } h3 { font-size: 24px; }
+		.bild { aspect-ratio: auto; flex: 1 1 200px; min-height: 0; }
+		article ul { flex: none; padding-block: 12px 28px; gap: 11px; font-size: 16px; line-height: 1.45; }
+	}
+
+	/* ---------- Bewegung ----------
+	   Bühne bleibt stehen. „licht“ schaltet einmal: 0 ms Lichtkreis · 250 ms Raum · 650 ms Headline.
+	   Danach steuert nur noch der Scroll: Karten kommen von unten. „bedeckt“: Headline ist ganz hinter Karte 1
+	   und wird ausgeblendet, damit sie in den Lücken nicht durchscheint. */
+	:global(html.motion) .buehne { position: sticky; top: 0; }
+	:global(html.motion) .dunkel { display: block; background: var(--tinte); opacity: 1; }
+	:global(html.motion) .raum { background: radial-gradient(circle at 58.7% 51%, transparent 34%, var(--tinte) 48%); opacity: .8; }
+	:global(html.motion) .alles { opacity: .94; }
+	:global(html.motion) h2 { opacity: 0; transform: translateY(12px); }
+	:global(html.motion) .licht .alles { opacity: 0; transition: opacity 750ms cubic-bezier(.3, 0, .2, 1); }
+	:global(html.motion) .licht .raum { opacity: 0; transition: opacity 1300ms 250ms ease; }
+	:global(html.motion) .licht h2 { opacity: 1; transform: none; transition: opacity 500ms 650ms ease, transform 700ms 650ms var(--ease-out); }
+	:global(html.motion) .bedeckt h2 { visibility: hidden; }
+	/* Übergang zu 05: Bühne bleibt länger stehen, 05 liegt mit demselben Maß darüber. „aus“ = Licht geht aus, sobald dessen Titel kommt. */
+	:global(html.motion) section::after { content: ''; display: block; height: var(--ueber); }
+	:global(html.motion) .licht.aus .alles { opacity: .9; transition: opacity 900ms ease; }
+
+	@media (min-width: 1000px) and (min-aspect-ratio: 6/5) {
+		:global(html.motion) .raum { background: radial-gradient(circle at 69.1% 38%, transparent 26%, var(--tinte) 37%); }
+		/* Karten im Lichtkreis, linke Kante bleibt rechts neben der Schuhspitze */
+		:global(html.motion) ol { flex-flow: column; gap: 32px; width: var(--karte); margin: 30vh calc(128 * var(--e)) 0 auto; padding: 0 0 64px; }
+		:global(html.motion) ol > li { width: auto; }
+	}
+	/* Stapeln, wenn alle fünf Köpfe plus offene Karte ins Fenster passen */
+	@media (min-width: 1000px) and (min-aspect-ratio: 6/5) and (min-height: 700px) {
+		:global(html.motion) section {
+			--hoehe: min(580px, 100svh - 4 * var(--kopf) - 32px);
+			--start: calc((100svh - 4 * var(--kopf) - var(--hoehe)) / 2);
+		}
+		:global(html.motion) ol { gap: 45vh; padding-bottom: var(--start); }
+		:global(html.motion) ol > li { position: sticky; top: calc(var(--start) + var(--i) * var(--kopf)); height: var(--hoehe); flex: none; margin-bottom: calc((4 - var(--i)) * var(--kopf)); }
+		:global(html.motion) ol::after { content: ''; height: 1px; } /* mit der Lücke davor: Halt, bevor alles gemeinsam weiterzieht */
+	}
+	@media (min-width: 1000px) and (min-aspect-ratio: 6/5) and (max-height: 859px) {
+		section { --kopf: 56px; --innen: 26px; }
+		.tag { font-size: 28px; } h3 { font-size: 21px; }
+		article ul { font-size: 15px; line-height: 1.4; padding-block: 9px 18px; gap: 8px; }
+		.termin { padding-top: 14px; font-size: 14px; }
+		/* flaches Bildfeld: Motiv ganz zeigen, Ränder laufen in die Papierfarbe aus */
+		.bild img { object-fit: contain; width: auto; max-width: 100%; margin-inline: auto; mask-image: linear-gradient(90deg, transparent, #000 14% 86%, transparent); }
+	}
+	/* Große Bildschirme: Karte wächst mit dem Lichtkreis */
+	@media (min-width: 1700px) and (min-aspect-ratio: 6/5) and (min-height: 960px) {
+		article ul { font-size: 18px; } .termin { font-size: 16px; } h3 { font-size: 28px; } .tag { font-size: 40px; } section { --kopf: 80px; --innen: 38px; }
+		:global(html.motion) section { --hoehe: min(680px, 100svh - 4 * var(--kopf) - 32px); }
+	}
+</style>
+
+<script>
+	const sektion = document.querySelector<HTMLElement>('#agenda')!;
+	const buehne = sektion.querySelector<HTMLElement>('.buehne')!;
+	const titel = sektion.querySelector<HTMLElement>('h2')!;
+	const erste = sektion.querySelector<HTMLElement>('ol > li')!;
+
+	if (!new URLSearchParams(location.search).has('capture')) sektion.classList.add('klapp');
+	sektion.querySelectorAll<HTMLButtonElement>('.auf').forEach((k) => k.addEventListener('click', () => k.setAttribute('aria-expanded', String(k.getAttribute('aria-expanded') !== 'true'))));
+
+	// Licht geht einmal an, sobald gut die Hälfte der Bühne zu sehen ist (oder schon vorbei) und das Foto geladen ist
+	const licht = new IntersectionObserver(([x]) => {
+		if (!x.isIntersecting && x.boundingClientRect.top > 0) return;
+		licht.disconnect();
+		const foto = buehne.querySelector('img')!;
+		Promise.race([foto.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(() => sektion.classList.add('licht'));
+	}, { threshold: 0.55 });
+	licht.observe(buehne);
+
+	let wartet = false;
+	const pruefen = () => {
+		wartet = false;
+		sektion.classList.toggle('bedeckt', erste.getBoundingClientRect().top <= titel.getBoundingClientRect().top - 4);
+	};
+	const anfragen = () => { if (!wartet) { wartet = true; requestAnimationFrame(pruefen); } };
+	addEventListener('scroll', anfragen, { passive: true });
+	addEventListener('resize', anfragen);
+	pruefen();
+</script>
+

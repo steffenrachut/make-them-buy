@@ -1,0 +1,53 @@
+---
+// 02 Übergang BUY · die mittlere Schlange läuft endlos ins Ticket (Figma 770:1252 / 770:1178). Ebenen: rest_grafiken.py
+import { Image } from 'astro:assets';
+import gangHell from '../../assets/buy/gang-hell.jpg';
+import figurHell from '../../assets/buy/figur-hell.png';
+import gangDunkel from '../../assets/buy/gang.jpg';
+import figurDunkel from '../../assets/buy/figur.png';
+const { ton = 'hell' } = Astro.props;
+const [gang, figur] = ton === 'hell' ? [gangHell, figurHell] : [gangDunkel, figurDunkel];
+---
+<section id="exklusiv" data-sektion="02" class={ton}>
+	<div class="bild" aria-hidden="true">
+		<div class="szene">
+			<Image src={gang} alt="" widths={[1344, 2016, 2688]} sizes="(min-width: 768px) 100vw, 230vw" quality={84} />
+			<div class="spur"><div class="zug" style={`aspect-ratio:${figur.width}/${figur.height * 10};background-image:url("${figur.src}")`}></div></div>
+		</div>
+	</div>
+	<div class="text">
+		<h2><em>Exklusiv:</em> Das brandneue Funnel-System, das mir in nur 7 Tagen <em>über 1&nbsp;Mio.&nbsp;€</em> Umsatz generiert hat.</h2>
+		<p>Entdecke das derzeit effektivste Neukunden-System für Female Brands – und mache es zu deinem persönlichen Game-Changer.</p>
+	</div>
+</section>
+<style>
+	section { --grund: var(--tinte); --akzent: #ff3b30; --leise: #c9c4bb; background: var(--grund); color: var(--off-white); overflow: clip; }
+	.hell { --grund: var(--off-white); --akzent: var(--rot); --leise: #4b4843; color: var(--tinte); }
+	.bild { position: relative; aspect-ratio: 390 / 500; overflow: hidden; }
+	.szene { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 2688 / 1520; translate: -49.65% 0; }
+	.szene :global(img) { width: 100%; height: 100%; }
+	/* Spur: x 1262–1406, ab Unterkante Ticket (y 376) von 2688 × 1520 */
+	.spur { position: absolute; left: 46.949%; width: 5.357%; top: 24.8%; bottom: 0; overflow: hidden; mix-blend-mode: multiply; }
+	.zug { width: 100%; background-size: 100% auto; }
+	.bild::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--tinte), transparent 16%), linear-gradient(transparent 58%, var(--tinte) 97%), radial-gradient(ellipse 66% 105% at 50% 12%, transparent 20%, rgb(20 19 18 / .5) 62%, var(--tinte) 100%); }
+	.hell .bild::after { background: linear-gradient(var(--off-white), transparent 20%), linear-gradient(transparent 62%, var(--off-white) 97%); }
+	.text { position: relative; padding: 8px var(--rand) 88px; }
+	.hell .text { padding-bottom: 12px; }
+	h2 { font-weight: 900; font-size: var(--titel-m); line-height: 1.04; letter-spacing: -.028em; text-wrap: balance; }
+	em { font-style: normal; color: var(--akzent); }
+	p { margin-top: 22px; font-size: 18px; line-height: 1.5; color: var(--leise); text-wrap: pretty; }
+	@media (min-width: 768px) {
+		.bild { aspect-ratio: 2688 / 1400; }
+		.szene { height: auto; width: 100%; translate: -50% 0; }
+		.text { margin-top: -5vw; padding-bottom: 140px; text-align: center; }
+		.hell .text { padding-bottom: 32px; }
+		h2 { max-width: 17em; margin-inline: auto; }
+		p { max-width: 34em; margin: 26px auto 0; font-size: clamp(18px, 1.5vw, 22px); }
+	}
+	:global(html.motion) .laeuft .zug { animation: vor 2.6s linear infinite; }
+	@keyframes vor { to { transform: translateY(-10%); } }
+</style>
+<script>
+	const bild = document.querySelector<HTMLElement>('#exklusiv .bild')!;
+	new IntersectionObserver(([x]) => bild.classList.toggle('laeuft', x.isIntersecting)).observe(bild);
+</script>

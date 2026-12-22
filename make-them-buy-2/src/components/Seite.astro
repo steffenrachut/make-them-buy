@@ -1,0 +1,33 @@
+---
+import Hero from './sektionen/01-Hero.astro';
+import Buy from './sektionen/02-Buy.astro';
+import Story from './sektionen/03-Story.astro';
+import Agenda from './sektionen/04-Agenda.astro';
+import VorherNachher from './sektionen/05-VorherNachher.astro';
+import Warum from './sektionen/06-Warum.astro';
+import CtaBand from './sektionen/07-CtaBand.astro';
+import Preis from './sektionen/08-Preis.astro';
+import FuerWen from './sektionen/10-FuerWen.astro';
+import Gastgeber from './sektionen/11-Gastgeber.astro';
+import WasWaereWenn from './sektionen/13-WasWaereWenn.astro';
+import Abschluss from './sektionen/14-Abschluss.astro';
+import Faq from './sektionen/15-Faq.astro';
+import Fuss from './sektionen/16-Fuss.astro';
+const { ton = 'hell' } = Astro.props; // Ton der ersten zwei Sektionen
+---
+<Hero ton={ton} />
+	<main>
+		<Buy ton={ton} />
+		<Story />
+		<Agenda />
+		<VorherNachher />
+		<Warum />
+		<Preis />
+		<FuerWen />
+		<Gastgeber />
+		<CtaBand />
+		<WasWaereWenn />
+		<Abschluss />
+		<Faq />
+	</main>
+	<Fuss />

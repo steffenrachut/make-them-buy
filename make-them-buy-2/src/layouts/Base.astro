@@ -1,0 +1,31 @@
+---
+import heavy from '../assets/fonts/greycliff-cf-heavy.woff2?url';
+import regular from '../assets/fonts/greycliff-cf-regular.woff2?url';
+import '../styles/tokens.css';
+import '../styles/motion.css';
+const { titel } = Astro.props;
+---
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, nofollow" />
+		<link rel="preload" as="font" type="font/woff2" href={heavy} crossorigin />
+		<link rel="preload" as="font" type="font/woff2" href={regular} crossorigin />
+		<title>{titel}</title>
+		<script is:inline>
+			// Bewegung nur mit JavaScript, ohne „Bewegung reduzieren“ und nicht im Aufnahme-Modus (?capture)
+			(() => {
+				const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+				const setzen = () => document.documentElement.classList.toggle('motion', !ruhig.matches && !new URLSearchParams(location.search).has('capture'));
+				setzen();
+				ruhig.addEventListener('change', setzen);
+			})();
+		</script>
+	</head>
+	<body>
+		<div class="farbgrund" aria-hidden="true"></div>
+		<slot />
+	</body>
+</html>
