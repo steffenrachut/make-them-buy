@@ -1,0 +1,10 @@
+---
+import { trustpilot } from '../../data/trustpilot';
+import logo from '../../assets/hell/trustpilot-dunkel.svg?url';
+---
+<a href={trustpilot.link} target="_blank" rel="noopener" aria-label={`${trustpilot.wert} von 5 bei ${trustpilot.anzahl} Bewertungen auf Trustpilot, öffnet in neuem Tab`}><span aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <svg viewBox="0 0 20 20"><path fill="#00b67a" d="M0 0h20v20H0z" /><path fill="#fff" d="m10 3 1.8 4.9 5.2.2-4.100 3.200 1.400 5L10 13.400 5.700 16.300l1.400-5L3 8.100l5.200-.2z" /></svg>)}</span><b>{trustpilot.wert}</b><u>{trustpilot.anzahl} Bewertungen</u><img src={logo} alt="" width="82" height="20" /></a>
+<style>
+	a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; min-height: 44px; color: var(--tinte); font-size: 15px; text-decoration: none; }
+	span { display: flex; gap: 2px; } svg { width: 19px; height: 19px; } u { text-underline-offset: 3px; }
+	a:focus-visible { outline: 3px solid var(--rot); outline-offset: 4px; }
+</style>

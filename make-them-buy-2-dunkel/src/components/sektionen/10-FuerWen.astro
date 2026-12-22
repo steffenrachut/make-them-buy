@@ -1,0 +1,84 @@
+---
+// 10 Für wen · erst ruhig „nicht geeignet“, dann groß „perfekt geeignet“: je Grund Text, darunter ein echtes Foto aus der Workation (Figma 796:860 / 796:1155)
+import { Image } from 'astro:assets';
+import laptop from '../../assets/fuerwen/laptop.jpg';
+import session from '../../assets/fuerwen/session.jpg';
+import blumen from '../../assets/fuerwen/blumen.jpg';
+const geeignet = [
+	{ foto: laptop, alt: 'Frau mit Laptop lächelt in die Kamera', lage: '50% 60%', text: ', wenn du bereits Kundinnen hast – aber kein System, das dir planbar Neue bringt.' },
+	{ foto: session, alt: 'Zwei Frauen sitzen mit Laptop in einer Session und lachen', lage: '50% 50%', text: ', wenn du bereits Workshops gehalten hast und deren Effekt nochmal drastisch skalieren willst.' },
+	{ foto: blumen, alt: 'Frau lacht an einem Tisch voller Blumen', lage: '50% 50%', text: ', wenn du schnell und profitabel wachsen willst – ohne Hustle, Dauer-Content und täglichen Verkaufsdruck.' },
+];
+const nicht = [
+	'Du verkaufst an Konzerne oder den nicht digitalisierten Mittelstand.',
+	'Du gewinnst noch gar keine Kunden oder bist nicht positioniert.',
+	'Du kannst oder willst nicht vor Menschen sprechen (via Zoom).',
+];
+---
+<section id="fuer-wen" data-sektion="10">
+	<h2>Für wen ist <span>“Make. Them. Buy.”</span></h2>
+	<div class="nicht">
+		<h3>nicht geeignet?</h3>
+		<ul>{nicht.map((t, i) => <li style={`--i:${i}`}><svg viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M7 7 25 25" /><path pathLength="1" d="M25 7 7 25" /></svg>{t}</li>)}</ul>
+	</div>
+	<h3 class="perfekt">perfekt geeignet?</h3>
+	<ul class="ja">
+		{geeignet.map((g, i) => (
+			<li style={`--i:${i}`}>
+				<p><svg viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 17.5 12.5 26 28 6" /></svg><span><b>Für dich</b>{g.text}</span></p>
+				<div class="foto"><Image src={g.foto} alt={g.alt} widths={[400, 700, 1000, 1400]} sizes="(min-width: 700px) 30vw, 36vw" quality={82} style={`object-position:${g.lage}`} /></div>
+			</li>
+		))}
+	</ul>
+</section>
+<style>
+	section { padding: 72px var(--rand); background: var(--off-white); }
+	h2, h3 { font-weight: 900; line-height: 1.03; letter-spacing: -.028em; text-wrap: balance; }
+	h2 { font-size: var(--titel-m); }
+	h3 { font-size: clamp(26px, 7vw, 34px); }
+	h2 span { white-space: nowrap; }
+	.perfekt { color: var(--rot); font-size: clamp(29px, 8.6vw, 48px); }
+	.ja { display: grid; gap: 18px; margin-top: 26px; }
+	.ja li { display: grid; grid-template-columns: 36% 1fr; gap: 18px; align-items: center; } /* Handy: Foto klein neben dem Text, sonst wird die Sektion sehr lang */
+	.ja .foto { order: -1; }
+	.foto { overflow: hidden; background: var(--vorher); }
+	.foto img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+	.ja p { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 17px; line-height: 1.38; text-wrap: pretty; }
+	.ja svg { width: 22px; height: 22px; }
+	svg { fill: none; stroke: var(--rot); stroke-width: 4.5; }
+	path { stroke-dasharray: 1; }
+	b { font-weight: 700; }
+	.nicht { margin: 36px 0 56px; padding-block: 28px 40px; border-block: 2px solid var(--tinte); }
+	.nicht ul { display: grid; gap: 18px; margin-top: 24px; }
+	.nicht li { display: grid; grid-template-columns: 24px 1fr; gap: 14px; font-size: 17px; line-height: 1.42; color: #4b4843; text-wrap: pretty; }
+	.nicht svg { width: 24px; height: 24px; stroke: var(--vorher-text); }
+	@media (min-width: 700px) {
+		section { padding-block: 120px; }
+		.perfekt { font-size: clamp(42px, 4.7vw, 72px); }
+		.ja { grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.4vw, 36px); margin-top: 44px; }
+		.ja li { display: block; margin-top: calc(var(--i) * clamp(32px, 4.4vw, 68px)); } /* Treppe: Text und Foto rutschen zusammen */
+		.ja svg { width: 30px; height: 30px; }
+		.ja p { grid-template-columns: 30px 1fr; gap: 14px; margin-bottom: 20px; line-height: 1.4; font-size: clamp(17px, 1.4vw, 20px); }
+		.nicht { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(20px, 2.4vw, 36px); margin-block: 56px 80px; padding-block: 36px 44px; }
+		.nicht ul { margin: 4px 0 0; }
+		.nicht h3 { font-size: clamp(25px, 2.5vw, 38px); }
+	}
+	@media (min-width: 1100px) { .nicht li { font-size: 19px; } }
+	/* Bewegung: Foto deckt sich von unten auf (0 ms), Bild darin beruhigt sich, Haken zeichnet sich (520 ms). Spalten je 120 ms versetzt */
+	:global(html.motion) .foto { clip-path: inset(100% 0 0 0); }
+	:global(html.motion) .foto img { transform: scale(1.12); }
+	:global(html.motion) path { stroke-dashoffset: 1; }
+	:global(html.motion) .da { --v: 0ms; }
+	:global(html.motion) .da .foto { clip-path: inset(0); transition: clip-path 760ms var(--v) cubic-bezier(.7, 0, .15, 1); }
+	:global(html.motion) .da .foto img { transform: none; transition: transform 1100ms var(--v) var(--ease-out); }
+	:global(html.motion) .da path { stroke-dashoffset: 0; transition: stroke-dashoffset 340ms calc(var(--v) + 520ms) cubic-bezier(.6, 0, .3, 1); }
+	:global(html.motion) .nicht .da path { transition-delay: calc(var(--i) * 120ms + 100ms); }
+	:global(html.motion) .nicht .da path + path { transition-delay: calc(var(--i) * 120ms + 230ms); }
+	@media (min-width: 700px) { :global(html.motion) .ja .da { --v: calc(var(--i) * 120ms); } }
+</style>
+<script>
+	const io = new IntersectionObserver((xs) => xs.forEach((x) => {
+		if (x.isIntersecting || x.boundingClientRect.top < 0) { x.target.classList.add('da'); io.unobserve(x.target); }
+	}), { threshold: 0.18 });
+	document.querySelectorAll('#fuer-wen li').forEach((l) => io.observe(l));
+</script>

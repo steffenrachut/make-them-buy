@@ -1,0 +1,34 @@
+@font-face { font-family: 'Greycliff CF'; font-weight: 400 600; font-display: swap; src: url('../assets/fonts/greycliff-cf-regular.woff2') format('woff2'); }
+@font-face { font-family: 'Greycliff CF'; font-weight: 700 900; font-display: swap; src: url('../assets/fonts/greycliff-cf-heavy.woff2') format('woff2'); }
+/* Werte aus Figma (803:973, 803:916). Zwischen 390 und 1440 stufenlos. */
+:root {
+  --off-white: #f4f3f0; --tinte: #141312; --rot: #d80000;
+  --vorher: #d0cdc8; --vorher-text: #736e66; --nachher: var(--off-white); --creme: var(--off-white); /* Beige ist raus (22.12.) */
+
+  /* Nur Greycliff auf der ganzen Seite. Drei Rollen, eine Schrift. */
+  --f-titel: 'Greycliff CF', system-ui, sans-serif;
+  --f-text: var(--f-titel);
+  --f-plakat: var(--f-titel);
+  --f-schreib: var(--f-titel);
+
+  /* Zwei Titelgrößen für die ganze Seite: g = kurze, große Ansage · m = normaler Sektionstitel */
+  --titel-g: clamp(40px, 11.6vw, 64px); --titel-m: clamp(32px, 9vw, 52px);
+
+  --breite: 1140px;
+  --rand: 22px;
+}
+@media (min-width: 700px) { :root { --rand: 48px; } }
+@media (min-width: 768px) { :root { --titel-g: clamp(60px, 6.9vw, 104px); --titel-m: clamp(46px, 5vw, 72px); } }
+@media (min-width: 1100px) { :root { --rand: max(60px, calc((100vw - var(--breite)) / 2)); } }
+
+* { box-sizing: border-box; margin: 0; word-spacing: .06em; /* Leerzeichen in Greycliff ist schmal, sonst klebt „1 Mio.“ */ }
+h1 { word-spacing: 0; }
+html { background: var(--off-white); -webkit-text-size-adjust: 100%; }
+body { color: var(--tinte); font: 400 1rem/1.5 var(--f-text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img, svg { display: block; }
+ul, ol { list-style: none; padding: 0; }
+b { font-weight: 700; }
+button { font: inherit; }
+h2, h3 { font-family: var(--f-titel); }
+p, li { text-wrap: pretty; }
+::selection { background: var(--rot); color: #fff; }

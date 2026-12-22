@@ -1,0 +1,34 @@
+---
+import heavy from '../assets/fonts/greycliff-cf-heavy.woff2?url';
+import regular from '../assets/fonts/greycliff-cf-regular.woff2?url';
+import '../styles/tokens.css';
+import '../styles/motion.css';
+const { titel } = Astro.props;
+---
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, nofollow" />
+		<link rel="preload" as="font" type="font/woff2" href={heavy} crossorigin />
+		<link rel="preload" as="font" type="font/woff2" href={regular} crossorigin />
+		<title>{titel}</title>
+		<meta name="description" content="Lerne, wie du mit nur 5–6 Cashflow Challenges™ im Jahr planbar Hochpreiskunden gewinnst. Kostenlose Online-Masterclass vom 1. bis 5. Februar 2027, live via Zoom." />
+		<meta name="theme-color" content="#141312" />
+		<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23d80000'/%3E%3C/svg%3E" />
+		<script is:inline>
+			// Bewegung nur mit JavaScript, ohne „Bewegung reduzieren“ und nicht im Aufnahme-Modus (?capture)
+			(() => {
+				const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+				const setzen = () => document.documentElement.classList.toggle('motion', !ruhig.matches && !new URLSearchParams(location.search).has('capture'));
+				setzen();
+				ruhig.addEventListener('change', setzen);
+			})();
+		</script>
+	</head>
+	<body>
+		<div class="farbgrund" aria-hidden="true"></div>
+		<slot />
+	</body>
+</html>

@@ -1,0 +1,45 @@
+---
+// CTA-Band · schwarzer Schnitt über die volle Breite, Countdown (Figma 796:801 / 796:1096). Mehrfach nutzbar.
+import TicketKnopf from '../teile/TicketKnopf.astro';
+import { event } from '../../data/event';
+const felder = [['tage', 'Tage'], ['stunden', 'Stunden'], ['minuten', 'Minuten'], ['sekunden', 'Sekunden']];
+---
+<section data-sektion="cta">
+	<div class="text">
+		<h2>Event startet in:</h2>
+		<p><i></i>Das Event ist auf 300 Plätze begrenzt.</p>
+	</div>
+	<div class="uhr" data-start={event.start} role="timer" aria-label={`Event startet am ${event.anzeige}`}>
+		<p class="am">Event startet am {event.anzeige}</p>
+		{felder.map(([k, n]) => <p class="feld"><b data-feld={k}>00</b><span>{n}</span></p>)}
+	</div>
+	<TicketKnopf />
+</section>
+<style>
+	section { display: grid; gap: 26px; padding: 44px var(--rand); background: var(--tinte); color: var(--off-white); }
+	h2 { font-weight: 900; font-size: 32px; line-height: 1; letter-spacing: -.02em; }
+	.text p { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 16px; }
+	i { flex: none; width: 9px; height: 9px; background: var(--rot); }
+	.uhr { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 0; }
+	.am { grid-column: 1 / -1; font: 700 15px/1.2 var(--f-schreib); }
+	.feld + .feld { padding-left: 14px; border-left: 1px solid rgb(244 243 240 / .25); }
+	.feld b { display: block; font: 800 44px/1 var(--f-plakat); letter-spacing: -.03em;  font-variant-numeric: tabular-nums; }
+	.feld span { display: block; margin-top: 8px; font-size: 13px; color: rgb(244 243 240 / .75); }
+	@media (min-width: 1180px) {
+		section { grid-template-columns: 1fr auto auto; align-items: center; gap: clamp(28px, 4vw, 64px); padding-block: 52px; }
+		h2 { font-size: 36px; }
+		.uhr { grid-template-columns: repeat(4, 88px); }
+	}
+</style>
+<script>
+	document.querySelectorAll<HTMLElement>('.uhr[data-start]').forEach((uhr) => {
+		const ziel = Date.parse(uhr.dataset.start || '');
+		if (Number.isNaN(ziel)) return; // ohne Termin bleibt 00 stehen
+		const setze = (k: string, n: number) => { uhr.querySelector(`[data-feld=${k}]`)!.textContent = String(n).padStart(2, '0'); };
+		const takt = () => {
+			const s = Math.max(0, Math.floor((ziel - Date.now()) / 1000));
+			setze('tage', Math.floor(s / 86400)); setze('stunden', Math.floor(s / 3600) % 24); setze('minuten', Math.floor(s / 60) % 60); setze('sekunden', s % 60);
+		};
+		takt(); setInterval(takt, 1000);
+	});
+</script>

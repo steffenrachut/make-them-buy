@@ -1,0 +1,63 @@
+---
+// 08 Preis · Brief von Verena, daneben ihr Foto groß bis an den Rand, „Your Choice.“ steht im Bild (Figma 796:832 / 796:1127)
+import { Image } from 'astro:assets';
+import TicketKnopf from '../teile/TicketKnopf.astro';
+import foto from '../../assets/preis/verena-schreibtisch.jpg';
+const absaetze = [
+	'<b>Aber wir wollen,</b> dass dieses System endlich mehr Unternehmerinnen erreicht.',
+	'Denn Steffen und ich sind es leid, dass erfahrene Expertinnen wie du immer noch um Kunden kämpfen müssen….',
+	'…dass sie sich dazu zwingen müssen, non-stop auf Social Media aktiv zu sein, <b>obwohl es einen viel effektiveren Weg gibt, 250k, 500k oder sogar +1 Mio. im Jahr zu erreichen.</b>',
+	'<b>Und deswegen halten wir nichts zurück.</b> Wir zeigen dir an nur 5 Tagen das exakte System, mit dem mein letzter Launch über 1&nbsp;Mio.&nbsp;€ erzielt hat.',
+	'Aber verstehe mich nicht falsch. <b>Geld fällt nicht vom Himmel. Du brauchst Expertise. Du musst skalieren wollen.</b> Und darfst keine Angst haben, dich und dein Können ins Rampenlicht zu stellen.',
+	'<b>Wenn du für all das bereit bist,</b> dann sind <b>Cashflow-Challenges</b> dein schnellster Weg zu einem Business, bei dem du dich nicht tot arbeitest und trotzdem unverschämt gut verdienst.',
+];
+---
+<section id="preis" data-sektion="08">
+	<div class="brief">
+		<p class="auftakt">Eigentlich müsste ich mindestens 2.000&nbsp;€ für diese 5&nbsp;Tage verlangen.</p>
+		{absaetze.map((a) => <p set:html={a} />)}
+	</div>
+	<div class="wahl">
+		<Image src={foto} alt="Verena Kemperling sitzt hinter einem dunklen Schreibtisch, Kinn auf der Hand, und schaut direkt in die Kamera, hinter ihr hängt ein großes Bild einer Magnolienblüte" widths={[640, 960, 1390]} sizes="(min-width: 1000px) 52vw, 100vw" quality={84} />
+		<div class="ruf">
+			<h2>Your Choice.</h2>
+			<TicketKnopf />
+		</div>
+	</div>
+</section>
+<style>
+	section { background: var(--tinte); color: var(--off-white); overflow: clip; }
+	.brief { display: grid; gap: 20px; align-content: center; padding: 64px var(--rand) 56px; font-size: 17px; line-height: 1.5; color: #dad6cf; }
+	.brief :global(b) { color: var(--off-white); }
+	.auftakt { font: 800 30px/1.12 var(--f-titel); letter-spacing: -.015em; text-wrap: balance; margin-bottom: 6px; color: var(--off-white); }
+	.wahl { position: relative; background: var(--tinte); color: var(--off-white); overflow: hidden; }
+	.wahl img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5.4; object-fit: cover; object-position: 50% 0; }
+	.wahl::after { content: ''; position: absolute; inset: 62% 0 0; background: linear-gradient(transparent, rgb(20 19 18 / .7) 45%, rgb(20 19 18 / .92)); }
+	/* Foto wächst aus dem dunklen Grund: mobil von oben, am Desktop von links */
+	.wahl::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 22%; background: linear-gradient(var(--tinte), transparent); }
+	.ruf { position: absolute; z-index: 2; inset: auto var(--rand) 32px; }
+	h2 { font-weight: 900; font-size: var(--titel-g); line-height: .95; letter-spacing: -.035em; margin-bottom: 20px; }
+	@media (min-width: 600px) and (max-width: 999px) { .wahl img { aspect-ratio: 1; object-position: 50% 30%; } }
+	@media (min-width: 1000px) {
+		section { display: grid; grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); }
+		.brief { padding: 96px clamp(40px, 5vw, 80px) 96px var(--rand); font-size: 18px; }
+		.auftakt { font-size: clamp(32px, 2.9vw, 42px); }
+		.wahl img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 40% 0; }
+		.ruf { inset: auto clamp(32px, 4vw, 64px) clamp(40px, 4.4vw, 64px); }
+		h2 { margin-bottom: 26px; }
+		.wahl::before { inset: 0 auto 0 0; width: 26%; height: auto; background: linear-gradient(90deg, var(--tinte), transparent); }
+	}
+	@media (min-width: 1600px) { .wahl img { object-position: 40% 30%; } } /* breites Feld: Bild höher, damit der Titel nicht ans Kinn stößt */
+	/* Bewegung: Foto zieht sich leicht zurecht (0 ms), Zeile kommt hoch (150 ms), Knopf folgt (260 ms) */
+	:global(html.motion) .wahl img { transform: scale(1.06); transition: transform 1100ms var(--ease-out); }
+	:global(html.motion) .ruf > * { opacity: 0; translate: 0 28px; transition: opacity 400ms 150ms ease, translate 600ms 150ms var(--ease-out); }
+	:global(html.motion) .ruf > :last-child { transition-delay: 260ms; }
+	:global(html.motion) .da img { transform: none; }
+	:global(html.motion) .da .ruf > * { opacity: 1; translate: 0 0; }
+</style>
+<script>
+	const wahl = document.querySelector<HTMLElement>('#preis .wahl')!;
+	new IntersectionObserver(([x], o) => {
+		if (x.isIntersecting || x.boundingClientRect.top < 0) { wahl.classList.add('da'); o.disconnect(); }
+	}, { threshold: 0.35 }).observe(wahl);
+</script>

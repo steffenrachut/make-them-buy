@@ -1,0 +1,60 @@
+---
+// 13 Was wäre wenn… (Figma 796:939 / 796:1234) · Titel und Hängematte bleiben stehen, die Aussage auf Lesehöhe ist rot, gelesene sind schwarz
+import { Image } from 'astro:assets';
+import haengematte from '../../assets/wunsch/haengematte.jpg';
+const saetze = [
+	'…du nicht mehr jeden Tag überlegen müsstest, was du posten sollst, sondern genau weißt, wann du <b>sichtbar</b> bist – und wann nicht.',
+	'…du morgens nicht mehr mit dem Gedanken aufwachst: „Wo kommen meine nächsten Kundinnen her?“ sondern weißt: <b>Ich habe das unter Kontrolle.</b>',
+	'…du Kunden gewinnst, die bereit sind zu investieren <b>– ohne Druck, ohne Hardselling, ohne dich verbiegen zu müssen.</b>',
+	'…du dir in wenigen Tagen <b>eine volle Pipeline</b> aufbaust ohne dass du ständig online sein musst. Und danach Wochen hast, in denen Kunden zu dir kommen, ohne dass du ständig online sein musst.',
+	'…du aufhörst, dich vom Algorithmus abhängig zu machen und stattdessen <b>selbst entscheidest</b>, wann Umsatz reinkommt.',
+	'…du aufhörst, dich zu fragen, ob es an dir liegt und stattdessen ein System hast, das <b>planbar und vorhersehbar Kunden</b> bringt.',
+	'…du mit <b>5 oder 6 gezielten Challenges</b> im Jahr mehr verdienst als vorher mit konstantem Hustle, täglichem Content und endloser Präsenz.',
+	'…du nicht mehr das Gefühl hast, permanent „on“ sein zu müssen, sondern dein <b>Business um dein Leben herum aufbaust</b> – und nicht andersrum.',
+	'…du nicht mehr 50 Dinge gleichzeitig jonglierst – sondern <b>nachhaltig wächst</b> mit klaren Peaks, planbarem Umsatz und einer Marketingmaschine wie sie die ganz Großen nutzen.',
+];
+---
+<section id="was-waere-wenn" data-sektion="13">
+	<div class="kopf">
+		<p>Möchtest du, dass dein Business bald so aussieht?</p>
+		<h2>Was wäre wenn...</h2>
+		<Image src={haengematte} alt="Grafik: Frau liegt entspannt in einer roten Hängematte zwischen zwei Smartphones" widths={[500, 800, 1200, 1600]} sizes="(min-width: 900px) 44vw, 92vw" quality={86} />
+	</div>
+	<ul>{saetze.map((s) => <li set:html={s} />)}</ul>
+</section>
+<style>
+	section { padding: 80px var(--rand) 88px; background: var(--off-white); }
+	.kopf p { font-size: 18px; line-height: 1.4; }
+	h2 { margin-top: 12px; font-weight: 900; font-size: var(--titel-g); line-height: .98; letter-spacing: -.035em; color: var(--rot); text-wrap: balance; }
+	.kopf :global(img) { width: 100%; height: auto; margin-top: 22px; }
+	ul { margin-top: 20px; }
+	li { padding-block: 22px; font: 500 21px/1.36 var(--f-titel); letter-spacing: -.008em; text-wrap: pretty; }
+	li + li { border-top: 1px solid rgb(20 19 18 / .18); }
+	li :global(b) { font-weight: 800; }
+	@media (min-width: 900px) {
+		section { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 7vw, 110px); padding-block: 140px; }
+		.kopf { position: sticky; top: max(40px, calc(50vh - 330px)); align-self: start; }
+		.kopf p { font-size: 20px; }
+		ul { margin: 0; }
+		li { padding-block: 30px; font-size: clamp(22px, 1.95vw, 30px); }
+		li:first-child { padding-top: 0; }
+	}
+	:global(html.motion) li { color: #757068; transition: color 260ms ease; }
+	:global(html.motion) li.da { color: var(--tinte); }
+	:global(html.motion) li.jetzt { color: var(--rot); } /* Lesehilfe: genau eine Aussage ist rot */
+</style>
+<script>
+	const saetze = [...document.querySelectorAll<HTMLElement>('#was-waere-wenn li')];
+	let wartet = false;
+	const pruefen = () => {
+		wartet = false;
+		const linie = innerHeight * 0.4;
+		// Immer genau eine Aussage: vor der ersten schon die erste, nach der letzten weiter die letzte
+		const n = Math.max(0, saetze.filter((l) => l.getBoundingClientRect().top <= linie).length - 1);
+		saetze.forEach((l, i) => { l.classList.toggle('jetzt', i === n); l.classList.toggle('da', i < n); });
+	};
+	const anfragen = () => { if (!wartet) { wartet = true; requestAnimationFrame(pruefen); } };
+	addEventListener('scroll', anfragen, { passive: true });
+	addEventListener('resize', anfragen);
+	pruefen();
+</script>

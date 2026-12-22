@@ -1,0 +1,32 @@
+---
+// 15 FAQ (Figma 796:1002 / 796:1296) · Akkordeon mit <details>, funktioniert ohne JavaScript
+import { event } from '../../data/event';
+const fragen = [
+	['Wann findet das Event statt?', `Das Event findet vom ${event.von} bis zum ${event.bis} statt.`],
+	['Wo findet das Event statt?', 'Das Event findet online via zoom statt.'],
+	['Was kostet die Teilnahme am Event?', 'Die Teilnahme ist kostenlos.'], // Live: „einmalig 19 €“, Event ist jetzt kostenlos
+];
+---
+<section id="faq" data-sektion="15">
+	<h2>Häufig gestellte Fragen</h2>
+	<div>{fragen.map(([f, a], i) => <details open={i === 0}><summary>{f}<i aria-hidden="true"></i></summary><p>{a}</p></details>)}</div>
+</section>
+<style>
+	section { display: grid; gap: 32px; padding: 80px var(--rand) 88px; background: var(--off-white); }
+	h2 { font-weight: 900; font-size: var(--titel-m); line-height: 1; letter-spacing: -.032em; text-wrap: balance; }
+	details { border-top: 2px solid var(--tinte); }
+	details:last-child { border-bottom: 2px solid var(--tinte); }
+	summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; padding-block: 18px; font: 800 20px/1.25 var(--f-titel); letter-spacing: -.01em; cursor: pointer; list-style: none; }
+	summary::-webkit-details-marker { display: none; }
+	summary:focus-visible { outline: 3px solid var(--rot); outline-offset: 4px; }
+	i { position: relative; flex: none; width: 20px; height: 20px; }
+	i::before, i::after { content: ''; position: absolute; inset: 8.5px 0; background: var(--rot); transition: rotate 260ms var(--ease-out); }
+	i::after { rotate: 90deg; }
+	[open] i::after { rotate: 0deg; }
+	details p { padding-bottom: 26px; font-size: 18px; line-height: 1.5; }
+	@media (min-width: 900px) {
+		section { grid-template-columns: 1fr 1.25fr; gap: clamp(48px, 7vw, 110px); padding-block: 140px; }
+		summary { min-height: 88px; font-size: 25px; }
+		details p { font-size: 19px; }
+	}
+</style>

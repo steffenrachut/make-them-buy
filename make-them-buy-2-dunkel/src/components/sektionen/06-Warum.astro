@@ -1,0 +1,133 @@
+---
+// 06 Warum · Kalenderwand + Abreißkalender. Je Grund ein Blatt, an der Wand werden je fünf Tage am Stück rot (= eine Challenge).
+import { Image, getImage } from 'astro:assets';
+import { gruende, challenges } from '../../data/warum';
+import wandD from '../../assets/warum/wand-desktop-hell.jpg';
+import wandM from '../../assets/warum/wand-mobile-hell.jpg';
+import blatt from '../../assets/warum/blatt-rot-hell.png';
+
+const mobil = await getImage({ src: wandM, format: 'webp', quality: 82 });
+// Ausschnitte der Wand im Originalbild (kalenderwand_ebenen.py): x, y, Breite, Höhe
+const D = [140, 0, 2420, 1520], M = [1310, 250, 1150, 1170];
+const lage = ([x, y]: number[]) => [['d', D], ['m', M]].map(([k, a]: any) =>
+	`--${k}x:${((x - 12 - a[0]) / a[2]) * 100}%;--${k}y:${((y - 12 - a[1]) / a[3]) * 100}%;--${k}b:${(84 / a[2]) * 100}%`).join(';');
+---
+<section id="warum" data-sektion="06">
+	<div class="stand">
+		<h2>Warum Cashflow-<br class="m" />Challenges so <br class="d" /><em>verdammt gut</em> funktionieren…</h2>
+		<div class="wand">
+			<picture>
+				<source media="(max-width: 899px)" srcset={mobil.src} />
+				<Image src={wandD} alt="Frau im Anzug steht auf einer Leiter und heftet rote Blätter an eine graue Kalenderwand, immer fünf Tage hintereinander" widths={[1280, 1920, 2420]} sizes="100vw" quality={82} />
+			</picture>
+			{challenges.map(([y, tage], i) => (
+				<div class="challenge" data-nr={i}>
+					{tage.map((x, t) => !(x === 1876 && y === 507) && <Image src={blatt} alt="" loading="eager" class="rot" style={`${lage([x, y])};--t:${t}`} />)}
+				</div>
+			))}
+		</div>
+		<div class="kalender">
+			<ol>
+				{gruende.map(([titel, satz], i) => (
+					<li style={`--i:${i}`}>
+						<span class="zahl" aria-hidden="true">{i + 1}</span>
+						<div><h3>{titel}</h3><p>{satz}</p></div>
+					</li>
+				))}
+			</ol>
+		</div>
+	</div>
+</section>
+
+<style>
+	section { --fs: var(--titel-m); --oben: 44px; position: relative; background: var(--nachher); overflow: clip; }
+	h2 { position: relative; z-index: 2; padding: var(--oben) var(--rand) 0; font-weight: 900; font-size: var(--fs); line-height: .96; letter-spacing: -.01em; }
+	h2 em { font-style: normal; color: var(--rot); white-space: nowrap; }
+	.d { display: none; }
+	@media (max-width: 899px) and (max-height: 740px) { section { --oben: 26px; } }
+
+	.wand { position: relative; aspect-ratio: 1150 / 1170; }
+	.wand picture, .wand picture img { width: 100%; height: 100%; }
+	.wand picture img { mask-image: linear-gradient(transparent, #000 5% 90%, transparent); }
+	.rot { position: absolute; left: var(--mx); top: var(--my); width: var(--mb); height: auto; }
+
+	/* Kalender: helle Blätter mit roter Ziffer an einer schwarzen Bindung (Rot bleibt Wand und Knopf vorbehalten) */
+	.kalender { position: relative; z-index: 2; margin: 0 var(--rand); padding-bottom: 48px; }
+	ol { display: grid; gap: 14px; }
+	li { position: relative; display: grid; grid-template-columns: 50px 1fr; column-gap: 12px; padding: 34px 20px 24px; background: #fff; color: var(--tinte); border-top: 12px solid var(--tinte); box-shadow: 0 1px 0 #d0cdc8, 0 10px 24px rgb(20 19 18 / .1); }
+	/* Lochung */
+	li::before { content: ''; position: absolute; inset: 8px 14px auto; height: 9px; background: radial-gradient(circle, var(--vorher) 4px, transparent 4.6px) 0 0 / 22px 9px round no-repeat; } /* round: immer ganze Löcher, nie angeschnitten */
+	.zahl { color: var(--rot); font: 800 66px/.86 var(--f-plakat); letter-spacing: -.04em; }
+	h3 { font-weight: 800; font-size: 21px; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+	li p { margin-top: 10px; font-size: 16px; line-height: 1.4; }
+
+	@media (min-width: 900px) {
+		.d { display: inline; } .m { display: none; }
+		section { --fs: min(var(--titel-m), 8svh); --oben: min(64px, 6svh); }
+		h2 { letter-spacing: -.025em; }
+		.wand { aspect-ratio: 2420 / 1520; margin-top: -7.5vw; }
+		.wand picture img { mask-image: linear-gradient(transparent 4%, #000 11% 92%, transparent); }
+		.rot { left: var(--dx); top: var(--dy); width: var(--db); }
+		/* Ruhige Fassung: alle sechs Gründe unter der Wand */
+		.kalender { padding-bottom: 96px; }
+		ol { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+		li { grid-template-columns: 1fr; align-content: start; gap: 20px; padding: 46px 30px 30px; border-top-width: 14px; }
+		li::before { inset: 11px 20px auto; height: 13px; background-size: 30px 13px; background-image: radial-gradient(circle, var(--vorher) 5.5px, transparent 6.2px); }
+		.zahl { font-size: 92px; }
+		h3 { font-size: 24px; } li p { font-size: 17px; }
+	}
+
+	/* ---------- Bewegung ----------
+	   Bühne bleibt stehen, der Scroll zählt nur die Gründe weiter (--n). Je Schritt:
+	   0 ms Blatt reißt nach oben ab · 260 ms fünf Tage am Stück werden nacheinander rot (je 85 ms). Rückwärts genauso. */
+	@media (min-height: 600px) and (max-width: 899px), (min-height: 680px) {
+		:global(html.motion) section { height: calc(100svh + 5 * 48svh + 36svh); }
+		:global(html.motion) .stand { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+		:global(html.motion) .wand { position: absolute; left: 0; width: 100%; bottom: 0; margin: 0; }
+		:global(html.motion) .kalender { position: absolute; left: var(--rand); right: var(--rand); bottom: 20px; margin: 0; padding: 0; perspective: 1400px; filter: drop-shadow(0 16px 22px rgb(20 19 18 / .32)); }
+		/* Rest des Blocks */
+		:global(html.motion) .kalender::before { content: ''; position: absolute; inset: 0 0 -6px; background: linear-gradient(#b9b5ae, #b9b5ae) bottom / 100% 3px no-repeat, #dedbd6; }
+		/* Bindung bleibt stehen, nur das Blatt reißt ab */
+		:global(html.motion) .kalender::after { content: ''; position: absolute; z-index: 9; inset: 0 0 auto; height: 13px; background: var(--tinte); }
+		:global(html.motion) li { border-top-color: #fff; box-shadow: none; }
+		:global(html.motion) ol { gap: 0; grid-template-columns: 1fr; }
+		:global(html.motion) li { grid-area: 1 / 1; z-index: calc(6 - var(--i)); transform-origin: 50% 0; backface-visibility: hidden; transition: transform 520ms cubic-bezier(.5, 0, .75, .4), opacity 160ms 360ms linear, visibility 0s; }
+		:global(html.motion) li.ab { transform: rotateX(98deg) translateY(-6%); opacity: 0; visibility: hidden; transition: transform 520ms cubic-bezier(.5, 0, .75, .4), opacity 160ms 360ms linear, visibility 0s 520ms; }
+		:global(html.motion) .rot { opacity: 0; transform: scale(2.1) rotate(-14deg); transition: opacity 160ms ease, transform 200ms ease; }
+		:global(html.motion) .da .rot { --v: calc(260ms + var(--t) * 85ms); opacity: 1; transform: none; transition: opacity 120ms var(--v) ease, transform 380ms var(--v) cubic-bezier(.3, 1.3, .5, 1); }
+	}
+	@media (min-height: 600px) and (max-width: 899px) {
+		/* Wand füllt den Raum zwischen Titel und Kalender, der Kalender verdeckt nur den Boden */
+		:global(html.motion) .wand { bottom: auto; top: calc(var(--oben) + 3.84 * var(--fs)); }
+	}
+	@media (min-height: 680px) and (min-width: 900px) {
+		:global(html.motion) .wand { --w: max(100vw, 132svh); width: var(--w); left: auto; right: 0; bottom: auto; top: calc(var(--oben) + 1.92 * var(--fs) + 16px - .13 * var(--w)); } /* erste Blattreihe direkt unter dem Titel */
+		:global(html.motion) .kalender { left: var(--rand); right: auto; width: clamp(400px, 34vw, 560px); bottom: 9svh; }
+		:global(html.motion) li { min-height: min(54svh, 500px); align-content: space-between; padding: 54px 40px 36px; }
+		:global(html.motion) .zahl { font-size: clamp(96px, 17svh, 160px); }
+		:global(html.motion) h3 { font-size: clamp(24px, 2.2vw, 34px); }
+		:global(html.motion) li p { font-size: clamp(16px, 1.3vw, 19px); }
+	}
+</style>
+
+<script>
+	const sektion = document.querySelector<HTMLElement>('#warum')!;
+	const seiten = [...sektion.querySelectorAll<HTMLElement>('li')];
+	const bloecke = [...sektion.querySelectorAll<HTMLElement>('.challenge')];
+	let schritt = -2, wartet = false;
+	const pruefen = () => {
+		wartet = false;
+		const oben = sektion.getBoundingClientRect().top;
+		// -1: Wand noch grau. 0: erste Challenge, sobald die Bühne fast steht. Danach alle 48 % Fensterhöhe die nächste.
+		const n = oben > innerHeight * 0.22 ? -1 : Math.max(0, Math.min(5, Math.floor((-oben + innerHeight * 0.14) / (innerHeight * 0.48))));
+		if (n === schritt) return;
+		schritt = n;
+		seiten.forEach((s, i) => s.classList.toggle('ab', i < n));
+		bloecke.forEach((b, i) => b.classList.toggle('da', i <= n));
+	};
+	const anfragen = () => { if (!wartet) { wartet = true; requestAnimationFrame(pruefen); } };
+	addEventListener('scroll', anfragen, { passive: true });
+	addEventListener('resize', anfragen);
+	pruefen();
+</script>
+

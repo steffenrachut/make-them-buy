@@ -1,0 +1,247 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import e from '../../data/ebenen.json';
+import vGrund from '../../assets/welten/vorher-linie-d.png';
+import vGrundM from '../../assets/welten/vorher-linie-m.png';
+import vEnde from '../../assets/welten/vorher-ende-d.png';
+import vEndeM from '../../assets/welten/vorher-ende-m.png';
+import vFigur from '../../assets/welten/vorher-figur.png';
+import z1 from '../../assets/welten/vorher-zettel-1.png';
+import z2 from '../../assets/welten/vorher-zettel-2.png';
+import z3 from '../../assets/welten/vorher-zettel-3.png';
+import nGrund from '../../assets/welten/nachher-grund-hell.png';
+import nFigur from '../../assets/welten/nachher-figur-hell.png';
+import nWelle from '../../assets/welten/nachher-welle-d-hell.png';
+import nWelleM from '../../assets/welten/nachher-welle-m-hell.png';
+import nSchatten from '../../assets/welten/nachher-schatten-hell.png';
+
+// Lage der Ebenen auf der Leinwand 1920x1178 (aus vorher_nachher_linien.py)
+const lage = (k: string) => {
+	const b = (e as any)[k];
+	return `left:${(b.x / 1920) * 100}%;top:${(b.y / 1178) * 100}%;width:${(b.b / 1920) * 100}%;height:${(b.h / 1178) * 100}%`;
+};
+// Mobil zeigt nur einen Ausschnitt der Leinwand, deshalb eigene Linien, die genau an dessen Kante zusammentreffen
+const webp = async (src: ImageMetadata, quality?: number) => (await getImage({ src, format: 'webp', quality })).src;
+const [vGrundMobil, vEndeMobil, nWelleMobil] = [await webp(vGrundM), await webp(vEndeM), await webp(nWelleM, 82)];
+
+// Copy 1:1 aus Figma 803:916, Tippfehler der Live-Seite korrigiert („ohne dass am Ende des Monats“)
+const vorher = [
+	'<b>Deine Monate schwanken</b> zwischen „läuft“ und „fast keine Abschlüsse“.',
+	'Du hältst Online-Workshops, die mäßig konvertieren, aber <b>keine echte Planbarkeit</b> bringen.',
+	'<b>Content und Vertrieb fühlen sich wie ein Vollzeitjob an</b> – ohne dass am Ende des Monats richtig viel hängen bleibt.',
+	'Du zweifelst, ob du doch <b>“nicht gut genug”</b> bist – oder ob du einfach etwas nicht weißt, was andere wissen.',
+];
+const nachher = [
+	'Mit <b>nur 5–6 Challenges im Jahr</b> kannst du dir ein System aufbauen, das <b>250k, 500k</b> oder sogar <b>+1&nbsp;Mio. Umsatz</b> ermöglicht – wenn Angebot und Verkauf stimmen.',
+	'Du arbeitest fokussiert in Sprints – und hast dazwischen <b>wieder Raum für dein Leben.</b>',
+	'Du baust dir <b>in wenigen Tagen</b> eine Nachfrage auf, die dich <b>wochenlang mit Anfragen</b> versorgt.',
+	'<b>Du gewinnst Kunden</b>, die bereits vollumfänglich über dein Angebot und deine Expertise Bescheid wissen. (Spoiler: Du wirst von jetzt an hauptsächlich Bestellungen annehmen)',
+];
+---
+<section id="transformation" data-sektion="05">
+	<h2><span>So transformieren <br class="z" /><em>Cashflow Challenges</em> <br class="m" />dein Business</span></h2>
+	<div class="welten">
+		<p class="wort wort-v">VORHER</p>
+		<p class="wort wort-n faehrt">NACHHER</p>
+
+		<div class="buehne vorher">
+			<div class="ausschnitt"><div class="leinwand">
+				<picture><source media="(max-width: 899px)" srcset={vGrundMobil} /><Image loading="eager" src={vGrund} alt="" widths={[960, 1920]} sizes="50vw" class="grund" /></picture>
+				<!-- Ende der grauen Linie: zeichnet sich bis zur Kante, dort übernimmt die rote Welle -->
+				<div class="fenster ende"><div class="voll gegen">
+					<picture><source media="(max-width: 899px)" srcset={vEndeMobil} /><Image loading="eager" src={vEnde} alt="" class="grund" /></picture>
+				</div></div>
+				<Image loading="eager" src={z1} alt="" class="ebene zettel" style={`${lage('vorher-zettel-1')};--d:5.2s;--x:5%;--y:-14%;--w:7deg`} />
+				<Image loading="eager" src={z2} alt="" class="ebene zettel" style={`${lage('vorher-zettel-2')};--d:6.4s;--x:-9%;--y:11%;--w:-9deg`} />
+				<Image loading="eager" src={z3} alt="" class="ebene zettel" style={`${lage('vorher-zettel-3')};--d:5.8s;--x:8%;--y:12%;--w:8deg`} />
+				<div class="ebene stolpern" style={lage('vorher-figur')}>
+					<Image loading="eager" src={vFigur} alt="Vorher: Eine Frau im Anzug balanciert wackelig auf einer niedrigen, unregelmäßigen grauen Linie" class="figur" />
+				</div>
+			</div></div>
+		</div>
+
+		<div class="buehne nachher faehrt">
+			<div class="ausschnitt"><div class="leinwand">
+				<Image loading="eager" src={nGrund} alt="" widths={[960, 1920]} sizes="(min-width: 900px) 50vw, 110vw" class="grund" />
+				<!-- Zeichnen ohne SVG-Maske: Fenster und Inhalt fahren gegenläufig, nur transform -->
+				<div class="fenster rot"><div class="voll gegen"><div class="flaeche">
+					<Image loading="eager" src={nSchatten} alt="" class="ebene" style={lage('nachher-schatten')} />
+				</div></div></div>
+				<div class="voll welle"><div class="fenster rot"><div class="voll gegen"><div class="flaeche">
+					<picture><source media="(max-width: 899px)" srcset={nWelleMobil} /><Image loading="eager" src={nWelle} alt="" quality={82} class="ebene" style={lage('nachher-welle')} /></picture>
+				</div></div></div></div>
+				<div class="ebene ankommen" style={`${lage('nachher-figur')};--xm:${(e['nachher-figur'].xm / 1920) * 100}%`}>
+					<Image loading="eager" src={nFigur} alt="Nachher: Dieselbe Frau steht ruhig oben auf einer hohen, gleichmäßigen roten Welle" class="figur" />
+				</div>
+			</div></div>
+		</div>
+
+		<div class="punkte vorher">
+			<ul aria-label="Vorher">{vorher.map((p) => <li set:html={p} />)}</ul>
+		</div>
+
+		<div class="punkte nachher faehrt">
+			<p class="wieder m" aria-hidden="true">NACHHER</p>
+			<ul aria-label="Nachher">{nachher.map((p) => <li set:html={p} />)}</ul>
+		</div>
+
+		<svg class="pfeil" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#D80000" /><path d="M21.375 36H49.5M38.25 23.625L50.625 36L38.25 48.375" fill="none" stroke-width="5.625" stroke="#F4F3F0" /></svg>
+	</div>
+</section>
+
+<style>
+	section { position: relative; background: var(--off-white); }
+	h2 { font-weight: 900; font-size: var(--titel-m); line-height: .94; letter-spacing: -.01em; }
+	h2 em { font-style: normal; white-space: nowrap; }
+	h2 span { display: block; }
+
+	/* Titel gehört noch zur dunklen Bühne von 04. Mit Bewegung ist er durchsichtig und steht direkt im Foto (siehe unten). */
+	h2 { background: var(--tinte); color: var(--off-white); padding: 72px var(--rand) 48px; }
+	h2 em { color: var(--rot); }
+
+	.welten { position: relative; display: grid; grid-template-columns: 1fr 1fr; overflow: clip; --wort: min(7.3vw, 46px); --t: 18px; }
+	.vorher { background: var(--vorher); } .nachher { background: var(--nachher); }
+	.wort { grid-row: 1; z-index: 2; align-self: start; padding: calc(var(--t) + 18px) 0 0 var(--rand); font: 800 var(--wort)/.9 var(--f-plakat); letter-spacing: -.035em; pointer-events: none; }
+	.wort-v { grid-column: 1; color: var(--vorher-text); } .wort-n { grid-column: 2; color: var(--rot); }
+	.buehne { grid-row: 1; padding-top: calc(var(--t) + 10px + .9 * var(--wort)); }
+	.buehne.vorher { grid-column: 1; } .buehne.nachher { grid-column: 2; }
+
+	.ausschnitt { position: relative; overflow: hidden; aspect-ratio: 195 / 260; }
+	.leinwand { position: absolute; top: 0; width: 217.4%; aspect-ratio: 1920 / 1178; }
+	.vorher .leinwand { left: -41.3%; } .nachher .leinwand { left: -47.8%; }
+	.voll, .grund { position: absolute; inset: 0; width: 100%; height: 100%; }
+	.leinwand picture { display: contents; }
+	/* Zeichenfenster in Leinwand-Koordinaten (aus vorher_nachher_linien.py): mobil Ausschnitt 422–1305, desktop alles */
+	.fenster { position: absolute; top: 0; height: 100%; left: calc(var(--l) / 1920 * 100%); width: calc(var(--b) / 1920 * 100%); overflow: hidden; }
+	.flaeche { position: absolute; top: 0; height: 100%; left: calc(var(--l) / var(--b) * -100%); width: calc(1920 / var(--b) * 100%); }
+	.ende { --l: 958; --b: 298; } .rot { --l: 422; --b: 884; }
+	@media (max-width: 899px) { .ankommen { left: var(--xm) !important; } }
+	.ebene { position: absolute; }
+	.figur { width: 100%; height: 100%; }
+
+	.pfeil { position: absolute; z-index: 3; width: 36px; height: 36px; left: calc(50% - 18px); top: calc(var(--t) + 10px + .9 * var(--wort) + 55.4vw - 18px); } /* sitzt auf der Nahtstelle: graue Linie → Pfeil → rote Welle */
+
+	.punkte { position: relative; margin-top: -2px; /* gegen Haarlinie bei halben Pixeln */ grid-column: 1 / -1; padding: 28px var(--rand) 40px; }
+	/* Mobil stehen die Nachher-Punkte weit unter der Grafik, deshalb das Wort noch einmal klein */
+	.wieder { font: 800 26px/1 var(--f-plakat); color: var(--rot); margin-bottom: 16px; }
+	ul { display: grid; gap: 14px; max-width: 640px; }
+	ul li { position: relative; padding-left: 24px; }
+	ul li::before { content: ''; position: absolute; left: 0; top: 7px; width: 10px; height: 10px; border: 2px solid var(--vorher-text); }
+	.nachher li::before { border: 0; background: var(--rot); }
+
+	@media (min-width: 900px) {
+		.m { display: none; }
+		h2 { letter-spacing: -.025em; padding-block: clamp(80px, 13vh, 140px) clamp(56px, 8vh, 88px); }
+		/* Wörter liegen in der freien Fläche der Grafik */
+		.welten { --wort: clamp(34px, 3.8vw, 60px); --t: 44px; }
+		.wort { padding-top: calc(var(--t) + 32px); } .wort-n { padding-left: 70px; }
+		.buehne { padding-top: calc(var(--t) + 28px); }
+		.ausschnitt { aspect-ratio: 720 / 420; }
+		.leinwand { width: 100%; top: -1.28%; } .vorher .leinwand, .nachher .leinwand { left: 0; }
+		.ende { --l: 1290; --b: 630; } .rot { --l: 0; --b: 1920; }
+		.pfeil { width: 56px; height: 56px; left: calc(50% - 28px); top: calc(var(--t) + 28px + 25.1vw - 28px); }
+		.punkte { grid-column: 1; padding: 20px 70px 88px var(--rand); }
+		.punkte.nachher { grid-column: 2; padding: 20px var(--rand) 88px 70px; }
+		ul { gap: 20px; font-size: 17px; max-width: 500px; }
+		ul li::before { top: 8px; }
+		li:nth-child(1), li:nth-child(4) { min-height: 78px; } li:nth-child(2), li:nth-child(3) { min-height: 52px; }
+	}
+
+	/* ---------- Bewegung ----------
+	   VORHER und die graue Seite stehen immer. „an“ startet die Verwandlung:
+	   0 ms Stolpern · 100 ms Pfeil springt auf · 450 ms Fläche + NACHHER von rechts · 1000 ms Linienende bis zur Kante · 1500 ms rot weiter · 2150 ms Figur · danach ruhiges Atmen */
+	/* Übergang aus 04: Das Foto bleibt stehen (04 ist um --ueber verlängert), der Titel zieht darüber, danach deckt die Grafik es zu.
+	   Die rechte Hälfte ist bis zur Verwandlung noch dunkel, dann fährt das helle Nachher herein. */
+	:global(html.motion) section { background: none; margin-top: calc(-1 * var(--ueber)); }
+	:global(html.motion) h2 { background: none; }
+	:global(html.motion) .welten { background: linear-gradient(transparent, var(--tinte) 320px); }
+	:global(html.motion) .stolpern { transform-origin: 44.6% 98.8%; }
+	:global(html.motion) .vorher .figur { transform-origin: 44.6% 98.8%; animation: wackeln 4.6s ease-in-out infinite paused; }
+	:global(html.motion) :is(.figur, .zettel) { will-change: transform; }
+	:global(html.motion) .zettel { animation: flattern var(--d) ease-in-out infinite alternate paused; }
+	:global(html.motion) .welten.im-bild :is(.vorher .figur, .zettel) { animation-play-state: running; }
+	:global(html.motion) .welten.an .stolpern { animation: stolpern 1250ms ease-in-out; }
+
+	@media (min-width: 900px) { :global(html.motion) .faehrt { transform: translateX(100%); } }
+	:global(html.motion) :is(.buehne, .wort).faehrt { transform: translateX(100%); }
+	:global(html.motion) .welten.an .faehrt { transform: none; transition: transform 950ms 450ms var(--ease-flaeche); }
+	/* Pfeil springt an der Kante auf, holt aus und zieht die helle Seite samt Wort herein */
+	:global(html.motion) .pfeil { opacity: 0; }
+	:global(html.motion) .welten.an .pfeil { opacity: 1; animation: ziehen 1250ms 100ms backwards; }
+
+	:global(html.motion) .fenster { transform: translateX(-100%); }
+	:global(html.motion) .gegen { transform: translateX(100%); }
+	/* Ein Strich: grau beschleunigt bis zur Kante, rot übernimmt mit derselben Geschwindigkeit und läuft aus */
+	:global(html.motion) .welten.an .ende, :global(html.motion) .welten.an .ende .gegen { transform: none; transition: transform 500ms 1000ms cubic-bezier(.33, 0, .67, .33); }
+	:global(html.motion) .welten.an .rot, :global(html.motion) .welten.an .rot .gegen { transform: none; transition: transform 1500ms 1500ms cubic-bezier(.3, .59, .6, 1); }
+	:global(html.motion) .ankommen { opacity: 0; transform: translateY(-9%); }
+	:global(html.motion) .welten.an .ankommen { opacity: 1; transform: none; transition: opacity 260ms 2150ms ease, transform 620ms 2150ms var(--ease-out); }
+
+	/* Atmen: Welle hebt und senkt sich, die Figur geht exakt mit (gleiche Dauer, gleiche Kurve) */
+	:global(html.motion) .welle { transform-origin: 0 83.06%; will-change: transform; } /* 978,5 von 1178 = Linie an der Trennkante, bleibt fest */
+	:global(html.motion) .welten.an.im-bild .welle { animation: atmen 3.4s 3.4s ease-in-out infinite alternate; }
+	:global(html.motion) .welten.an.im-bild .nachher .figur { animation: mitatmen 3.4s 3.4s ease-in-out infinite alternate; }
+
+	/* Titel: einmal, sobald er im Bild ist */
+	:global(html.motion) h2 span { opacity: 0; transform: translateY(16px); }
+	:global(html.motion) h2.da span { opacity: 1; transform: none; transition: opacity 450ms ease, transform 650ms var(--ease-out); }
+
+	@keyframes wackeln {
+		0%, 100% { transform: rotate(-1.6deg) skewX(.6deg); }
+		18% { transform: rotate(2.4deg) skewX(-1.6deg); }
+		34% { transform: rotate(-2.8deg) skewX(1.8deg); }
+		52% { transform: rotate(1.2deg) skewX(-.8deg); }
+		68% { transform: rotate(-.8deg); }
+		84% { transform: rotate(1.9deg) skewX(-1deg); }
+	}
+	@keyframes stolpern {
+		0%, 100% { transform: none; }
+		22% { transform: rotate(5deg) skewX(-2deg); }
+		48% { transform: rotate(-5.5deg) skewX(2deg); }
+		72% { transform: rotate(2.5deg); }
+	}
+	@keyframes flattern { from { transform: translate(0, 0) rotate(calc(var(--w) * -.5)); } to { transform: translate(var(--x), var(--y)) rotate(var(--w)); } }
+	@keyframes ziehen {
+		0% { opacity: 0; transform: scale(.5); animation-timing-function: var(--ease-out); }
+		26% { opacity: 1; transform: none; animation-timing-function: var(--ease-in-out); }
+		50% { transform: translateX(18%) scale(1.06); animation-timing-function: var(--ease-in-out); }
+		78% { transform: translateX(-6%); animation-timing-function: ease-out; }
+		100% { opacity: 1; transform: none; }
+	}
+	@keyframes atmen { to { transform: scaleY(.96); } }
+	@keyframes mitatmen { to { transform: translateY(6.0%); } }
+</style>
+
+<script>
+	// Titel kommt: Licht der Bühne geht aus, Titel blendet ein. Zurückscrollen macht das Licht wieder an.
+	const titel = document.querySelector<HTMLElement>('#transformation h2')!;
+	new IntersectionObserver(([x]) => {
+		const da = x.isIntersecting || x.boundingClientRect.top < 0;
+		document.querySelector('#agenda')?.classList.toggle('aus', da);
+		if (da) titel.classList.add('da');
+	}, { rootMargin: '99999px 0px -18% 0px' }).observe(titel);
+
+	const welten = document.querySelector<HTMLElement>('.welten')!;
+	const buehne = welten.querySelector<HTMLElement>('.buehne.vorher')!;
+	// Dauerbewegung nur, solange die Grafik zu sehen ist
+	new IntersectionObserver(([x]) => welten.classList.toggle('im-bild', x.isIntersecting)).observe(buehne);
+	// Verwandlung erst, wenn die Grafik samt Linie im Bild ist (vorher bleibt die rechte Hälfte dunkel).
+	// Ist sie wieder ganz unter dem Fensterrand, wird zurückgesetzt und spielt beim nächsten Herunterscrollen erneut.
+	const bilder = [...welten.querySelectorAll<HTMLImageElement>('.leinwand img')];
+	let dran = false;
+	const starten = async () => {
+		if (dran) return;
+		dran = true;
+		// warten, bis alle Ebenen geladen sind, höchstens 1,5 s
+		await Promise.race([Promise.all(bilder.map((b) => b.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 1500))]);
+		if (dran) welten.classList.add('an');
+	};
+	// rootMargin oben: gilt auch, wenn jemand die Sektion überspringt (Anker, schnelles Scrollen)
+	const ganz = Math.min(0.88, (0.88 * innerHeight) / buehne.offsetHeight);
+	new IntersectionObserver(([x]) => {
+		if (x.intersectionRatio >= ganz - 0.01 || x.boundingClientRect.top < 0) starten();
+		else if (!x.isIntersecting) { dran = false; welten.classList.remove('an'); }
+	}, { threshold: [0, ganz], rootMargin: '99999px 0px 0px 0px' }).observe(buehne);
+</script>
+

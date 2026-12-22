@@ -1,0 +1,76 @@
+---
+// 03 Story · „Ja, es läuft bei dir…“ (Figma 782:979 / 785:871). Grafiken frei auf dem Grund, ohne Kasten und ohne Kapitel-Kicker (stehen nicht in der Live-Copy)
+import { Image } from 'astro:assets';
+import hamsterrad from '../../assets/story/hamsterrad.jpg';
+import dosenoeffner from '../../assets/story/dosenoeffner.jpg';
+import hockeystick from '../../assets/story/hockeystick.jpg';
+import { event } from '../../data/event';
+const g = { widths: [500, 800, 1100, 1400], sizes: '(min-width: 800px) 46vw, 90vw', quality: 86, loading: 'eager', fetchpriority: 'low' } as const;
+---
+<section id="story" data-sektion="03">
+	<h2>Ja, es&nbsp;läuft bei&nbsp;dir… <em>Aber lass&nbsp;uns ehrlich&nbsp;sein:</em></h2>
+	<div class="kapitel">
+		<div class="text">
+			<p>Du hattest schon lange keinen <b>Holy-Shit-Moment</b> mehr, als du auf deine Umsatzzahlen geschaut hast. Und wenn ich dich fragen würde, was deinem Business fehlt, um endlich aus dem Hustle auszusteigen – was würdest du sagen?</p>
+			<p>Lass mich raten: <b>Planbarkeit.</b> Du hast einfach <b>kein System,</b> dass dir vorhersehbar Kunden bringt. Du bist gut positioniert. Du postest und postest. Vielleicht hältst du sogar schon Online-Workshops.</p>
+			<p class="gross">Aber in Geld versinken tust du immer noch nicht. <span>In Arbeit allerdings schon.</span></p>
+		</div>
+		<Image class="bild" src={hamsterrad} alt="Grafik: Frau im Anzug rennt in einem Hamsterrad aus Smartphones" {...g} />
+	</div>
+	<div class="kapitel um">
+		<div class="text">
+			<p class="gross">Es fehlt der Dosenöffner. Der&nbsp;Durchbruch.</p>
+			<p>Dein persönlicher Gamechanger – der dein Business per Hockey-Stick von <b>“Ganz Nice” auf “F.ck Yeah”</b> katapultiert.</p>
+		</div>
+		<Image class="bild" src={dosenoeffner} alt="Grafik: Frau öffnet mit einem großen roten Dosenöffner eine Dose" {...g} />
+	</div>
+	<div class="kapitel kurve">
+		<div class="text"><p class="gross">Dahin, wo <em>250k, 500k oder 750k pro Jahr</em> absolut greifbar werden – OHNE noch mehr zu arbeiten.</p></div>
+		<Image class="bild" src={hockeystick} alt="Grafik: Frau geht eine rote, steil ansteigende Kurve hinauf" {...g} />
+	</div>
+	<div class="loesung">
+		<h3>Du ahnst&nbsp;es wahrscheinlich: <em>I got you.</em></h3>
+		<div>
+			<p>Denn <b>vom {event.von} bis zum {event.bis}</b> weihe ich dich in das heißeste &amp; effektivste Funnel-System, das es momentan für Female Brands gibt, ein.</p>
+			<p>Das System, das mir bei meinem letzten Launch über 1&nbsp;Mio.&nbsp;€ Umsatz erzielt hat.</p>
+			<p>Ich verspreche dir: <b>Cashflow-Challenges</b> sind dein Weg zu mehr Umsatz, weniger Hustle und mehr Freiheit – für Dinge, die Geld nicht kaufen kann.</p>
+		</div>
+	</div>
+</section>
+<style>
+	section { padding: 80px var(--rand) 88px; background: var(--off-white); overflow: clip; }
+	h2 { font-weight: 900; font-size: var(--titel-g); line-height: 1; letter-spacing: -.032em; text-wrap: balance; }
+	h2 em { display: block; }
+	em { font-style: normal; color: var(--rot); }
+	.kapitel { display: grid; gap: 28px; margin-top: 40px; }
+	.kapitel + .kapitel { margin-top: 64px; }
+	.text { display: grid; gap: 18px; font-size: 18px; line-height: 1.52; }
+	.gross { font: 800 clamp(27px, 7.6vw, 36px)/1.12 var(--f-titel); letter-spacing: -.02em; text-wrap: balance; }
+	.gross span { display: block; margin-top: 10px; color: var(--vorher-text); }
+	.bild { width: 100%; height: auto; }
+	.loesung { display: grid; gap: 24px; margin-top: 72px; padding-top: 36px; border-top: 2px solid var(--tinte); font-size: 18px; line-height: 1.52; }
+	.loesung p + p { margin-top: 16px; }
+	h3 { font-weight: 900; font-size: clamp(32px, 9vw, 48px); line-height: 1.04; letter-spacing: -.028em; text-wrap: balance; }
+	h3 em { display: block; }
+	@media (min-width: 800px) {
+		section { padding-block: 140px; }
+		.kapitel { grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 110px); align-items: center; margin-top: 64px; }
+		.kapitel + .kapitel { margin-top: 88px; }
+		.um .bild { order: -1; }
+		.um .bild { max-width: 88%; }
+		.text { gap: 22px; font-size: clamp(17px, 1.35vw, 20px); }
+		.gross { font-size: clamp(30px, 3.1vw, 48px); }
+		.loesung { grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 110px); margin-top: 104px; padding-top: 48px; font-size: clamp(17px, 1.35vw, 20px); }
+		h3 { font-size: clamp(40px, 4.4vw, 68px); }
+	}
+	/* Bewegung: Grafiken kommen kurz und leicht von unten. Auch die Kurve: gezeichnet von links unten blieb ihre Fläche beim Scrollen leer. */
+	:global(html.motion) .bild { opacity: 0; translate: 0 24px; transition: opacity 300ms ease, translate 600ms var(--ease-out); }
+	:global(html.motion) .bild.da { opacity: 1; translate: 0 0; }
+</style>
+<script>
+	// Startet schon knapp unterhalb des Fensters, damit beim Scrollen nie eine leere Fläche steht
+	const io = new IntersectionObserver((xs) => xs.forEach((x) => {
+		if (x.isIntersecting || x.boundingClientRect.top < 0) { x.target.classList.add('da'); io.unobserve(x.target); }
+	}), { rootMargin: '0px 0px 12% 0px' });
+	document.querySelectorAll('#story .bild').forEach((b) => io.observe(b));
+</script>

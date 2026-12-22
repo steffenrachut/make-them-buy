@@ -1,0 +1,12 @@
+---
+import { event } from '../../data/event';
+---
+<a class="knopf" href={event.ticketLink}><span>Jetzt Ticket sichern</span><b>Kostenlos</b></a>
+<style>
+	.knopf { display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; padding: 8px 8px 8px 26px; border-radius: 99px; background: var(--rot); color: #fff; font-weight: 700; font-size: 17px; line-height: 1.1; text-decoration: none; white-space: nowrap; transition: transform 180ms var(--ease-out), background-color 180ms ease; }
+	b { display: grid; place-items: center; min-height: 48px; padding-inline: 20px; border-radius: 99px; background: #fff; color: var(--tinte); transition: transform 220ms var(--ease-out); }
+	.knopf:active { transform: scale(.975); }
+	.knopf:focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+	@media (hover: hover) { .knopf:hover { background: #bd0000; } .knopf:hover b { transform: scale(1.04); } }
+	@media (max-width: 599px) { .knopf { display: flex; gap: 10px; padding-left: 22px; } b { padding-inline: 16px; } }
+</style>
