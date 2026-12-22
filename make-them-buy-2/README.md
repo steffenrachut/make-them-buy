@@ -17,7 +17,6 @@ Eigenes Projekt aus diesem Repo anlegen und als „Root Directory“ `make-them-
 
 - `/` Hauptfassung (erste zwei Sektionen dunkel)
 - `/hell/` helle Fassung zum Vergleich
-- `/hell-1/` helle Fassung „Roter Faden“
 - `/hell-2/` helle Fassung „Tageslicht“
 
 ## Aufbau
