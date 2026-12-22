@@ -1,0 +1,23 @@
+---
+// Countdown für die hellen Fassungen; Farbe und Größe erbt er von außen
+import { event } from '../../data/event';
+const felder = [['tage', 'Tage'], ['stunden', 'Stunden'], ['minuten', 'Minuten'], ['sekunden', 'Sekunden']];
+---
+<div class="uhr" data-start={event.start} role="timer" aria-label={`Event startet am ${event.anzeige}`}>{felder.map(([k, n]) => <p><b data-feld={k}>00</b><span>{n}</span></p>)}</div>
+<style>
+	.uhr { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: clamp(14px, 1.7vw, 40px); }
+	b { display: block; font-size: var(--uhr, 40px); font-weight: 900; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+	span { display: block; margin-top: 6px; font-size: 14px; }
+</style>
+<script>
+	document.querySelectorAll<HTMLElement>('.uhr[data-start]').forEach((uhr) => {
+		const ziel = Date.parse(uhr.dataset.start || '');
+		if (Number.isNaN(ziel)) return;
+		const takt = () => {
+			const s = Math.max(0, Math.floor((ziel - Date.now()) / 1000));
+			Object.entries({ tage: Math.floor(s / 86400), stunden: Math.floor(s / 3600) % 24, minuten: Math.floor(s / 60) % 60, sekunden: s % 60 })
+				.forEach(([k, n]) => { uhr.querySelector(`[data-feld=${k}]`)!.textContent = String(n).padStart(2, '0'); });
+		};
+		takt(); setInterval(takt, 1000);
+	});
+</script>
